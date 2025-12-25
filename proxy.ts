@@ -1,0 +1,9 @@
+import createMiddleware from 'next-intl/middleware';
+import { routing } from './routing';
+
+export default createMiddleware(routing);
+
+export const config = {
+  // matcher: ['/', '/(pt-BR|en)/:path*']
+  matcher: ['/', '/(pt-BR)/:path*']
+};

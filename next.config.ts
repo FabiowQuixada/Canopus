@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from 'next-intl/plugin';
 
 const BUCKET_URL = process.env.AWS_BUCKET_URL;
 const BUCKET_HOSTNAME = BUCKET_URL ?
@@ -18,4 +19,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin('./request.ts');
+
+export default withNextIntl(nextConfig);

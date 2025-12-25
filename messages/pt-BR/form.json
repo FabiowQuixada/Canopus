@@ -1,0 +1,12 @@
+{
+  "Form": {
+    "Auth": {
+      "title": "Entrar",
+      "description": "Use seu e-mail e senha para continuar."
+    },
+    "Buttons": {
+      "signIn": "Entrar",
+      "signingIn": "Entrando…"
+    }
+  }
+}

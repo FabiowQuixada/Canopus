@@ -1,0 +1,10 @@
+{
+    "Model": {
+        "User": {
+            "Fields": {
+                "email": "E-mail",
+                "password": "Senha"
+            }
+        }
+    }
+}
