@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
+import react from 'eslint-plugin-react';
 
 const eslintConfig = defineConfig([
 	...nextVitals,
@@ -14,6 +15,14 @@ const eslintConfig = defineConfig([
 		'next-env.d.ts',
 	]),
 	{
+		plugins: {
+			react,
+		},
+		settings: {
+			react: {
+				version: 'detect',
+			},
+		},
 		rules: {
 			'space-before-blocks': ['error', 'always'],
 			'space-infix-ops': ['error'],
@@ -33,6 +42,8 @@ const eslintConfig = defineConfig([
 			'comma-spacing': ['error'],
 			'max-depth': ['error'],
 			'object-curly-spacing': ['error', 'always'],
+
+			'react/jsx-one-expression-per-line': ['error', { allow: 'none' }],
 		},
 	},
 	{
