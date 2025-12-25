@@ -1,6 +1,6 @@
 'use client';
 
-import InputField from "./InputField";
+import InputField from './InputField';
 
 type PasswordFieldProps = {
   name?: string;
@@ -11,21 +11,21 @@ type PasswordFieldProps = {
 };
 
 export default function PasswordField({
-  name = 'password',
-  defaultValue,
-  error,
-  label = 'Password',
-  required = false,
+	name = 'password',
+	defaultValue,
+	error,
+	label = 'Password',
+	required = false,
 }: PasswordFieldProps) {
-    return (
-      <InputField
-          type="password"
-          name={name}
-          autoComplete="current-password"
-          required={required}
-          defaultValue={defaultValue}
-          error={error}
-          label={label}
-        />
-  );
+	return (
+		<InputField
+			type="password"
+			name={name}
+			autoComplete="current-password"
+			required={required}
+			defaultValue={defaultValue}
+			error={error}
+			label={label}
+		/>
+	);
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import InputField from "./InputField";
+import InputField from './InputField';
 
 type FieldProps = {
   name?: string;
@@ -12,22 +12,22 @@ type FieldProps = {
 };
 
 export default function EmailField({
-  name = 'email',
-  defaultValue,
-  error,
-  label = 'Email',
-  id,
-  required = false,
+	name = 'email',
+	defaultValue,
+	error,
+	label = 'Email',
+	id,
+	required = false,
 }: FieldProps) {
-    return (
-      <InputField
-        type="email"
-        name={name}
-        defaultValue={defaultValue}
-        label={label}
-        id={id}
-        required={required}
-        error={error}
-      />
-  );
+	return (
+		<InputField
+			type="email"
+			name={name}
+			defaultValue={defaultValue}
+			label={label}
+			id={id}
+			required={required}
+			error={error}
+		/>
+	);
 }
