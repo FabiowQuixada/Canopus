@@ -399,6 +399,15 @@ export default function createUserModel(sequelize, ActionLog) {
 	}
 	);
 
+	User.prototype.getInitials = function() {
+		return this.name
+			.split(" ")
+			.map((n) => n[0])
+			.join("")
+			.toUpperCase()
+			.slice(0, 2);
+	};
+
 	User.prototype.isCoordinator = function() {
 		return this.role.value == USER.ROLE.COORDINATOR.value;
 	};
