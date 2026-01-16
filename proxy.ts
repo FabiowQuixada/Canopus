@@ -4,6 +4,6 @@ import { routing } from './routing';
 export default createMiddleware(routing);
 
 export const config = {
-	// matcher: ['/', '/(pt-BR|en)/:path*']
-	matcher: ['/', '/(pt-BR)/:path*']
+	// Match everything except Next.js internals and static files
+	matcher: ['/((?!_next|api|.*\\..*).*)']
 };
