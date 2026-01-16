@@ -1,0 +1,16 @@
+{
+  "Header": {
+    "appName": "Canopus",
+    "menuToggle": "Alternar menu",
+    "Menu": {
+        "profile" : "Meus Dados",
+        "punches" : "Ponto Eletrônico",
+        "pendencies" : "Pendências",
+        "kanban" : "Quadro Kanban",
+        "members" : "Membros",
+        "invitations" : "Convites",
+        "departments" : "Setores & Programas",
+        "signout" : "Sair"
+    }
+  }
+}

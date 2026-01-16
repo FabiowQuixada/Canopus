@@ -5,6 +5,7 @@ import { routing } from './routing';
 async function getMessages(locale: string) {
 	const [form, user,
 	] = await Promise.all([
+		import(`./messages/${locale}/header.json`).then(m => m.default),
 		import(`./messages/${locale}/form.json`).then(m => m.default),
 		import(`./messages/${locale}/model/user.json`).then(m => m.default),
 	]);
