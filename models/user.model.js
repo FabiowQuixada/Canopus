@@ -461,5 +461,23 @@ export default function createUserModel(sequelize, ActionLog) {
 		return userModelUtils.getPunchPendencies(this);
 	};
 
+	// TODO use actual user data;
+	User.prototype.toDto = async function () {
+		return {
+			id: 1,
+			name: 'João Silva',
+			nickname: 'João',
+			email: 'joao.silva@example.com',
+			avatar: 'https://example.com/avatar.jpg',
+			cpf: '123.456.789-00',
+			cellphone: '(11) 98765-4321',
+			homephone: '(11) 3456-7890',
+			birthday: '1990-01-15',
+			isEnabled: true,
+			isCoordinator: true,
+			initials: 'JS',
+		};
+	};
+
 	return User;
 };

@@ -14,4 +14,20 @@ export interface User {
 	// Methods
 	isCoordinator(): boolean;
 	getInitials(): string;
-}
+};
+
+export interface UserDTO {
+	id: number;
+	name: string;
+	nickname?: string;
+	email: string;
+	avatar?: string | null;
+	cpf: string;
+	cellphone: string;
+	homephone?: string;
+	birthday: String;
+	isEnabled: boolean;
+
+	isCoordinator: boolean;
+	initials: string;
+};
