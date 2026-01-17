@@ -1,0 +1,20 @@
+{
+  "AccountDashboard": {
+    "title": "Bem-vindo ao seu painel!",
+    "description": "Aqui você pode gerenciar sua conta e preferências.",
+    "Card": {
+      "1": {
+        "title": "Editar Perfil",
+        "description": "Visualize e edite suas informações pessoais"
+      },
+      "2": {
+        "title": "Configurações",
+        "description": "Personalize suas preferências da conta"
+      },
+      "3": {
+        "title": "Segurança",
+        "description": "Gerencie sua senha e autenticação"
+      }
+    }
+  }
+}
