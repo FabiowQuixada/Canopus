@@ -78,7 +78,6 @@ module.exports = {
 			neighborhood           : 'Meu Bairro',
 			educationLevel         : USER.EDUCATION_LEVEL.ES_COMPLETO.value,
 			race                   : USER.RACE.BRANCA.value,
-			sexualOrientation      : USER.SEXUAL_ORIENTATION.HETEROSSEXUAL.value,
 			gender                 : USER.GENDER.HOMEM_CIS.value,
 			isPersonWithDisability : false,
 			departmentId           : user.departmentId,

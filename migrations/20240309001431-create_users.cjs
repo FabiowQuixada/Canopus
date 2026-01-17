@@ -90,10 +90,6 @@ module.exports = {
 				type: Sequelize.INTEGER,
 				allowNull: true
 			},
-			sexualOrientation: {
-				type: Sequelize.INTEGER,
-				allowNull: true
-			},
 			gender: {
 				type: Sequelize.INTEGER,
 				allowNull: true

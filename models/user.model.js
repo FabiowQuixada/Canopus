@@ -300,16 +300,6 @@ export default function createUserModel(sequelize, ActionLog) {
 				return modelValidators.getSelect(this.getDataValue('race'), USER.RACE);
 			}
 		},
-		sexualOrientation : {
-			type     : Sequelize.INTEGER,
-			values   : generalUtils.toArray(USER.SEXUAL_ORIENTATION),
-			validate : {
-				isIn : modelValidators.isIn(USER.SEXUAL_ORIENTATION),
-			},
-			get() {
-				return modelValidators.getSelect(this.getDataValue('sexualOrientation'), USER.SEXUAL_ORIENTATION);
-			}
-		},
 		gender : {
 			type     : Sequelize.INTEGER,
 			values   : generalUtils.toArray(USER.GENDER),
