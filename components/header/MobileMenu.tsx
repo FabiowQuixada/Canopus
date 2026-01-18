@@ -12,9 +12,9 @@ export default function MobileMenu({ menuSections, onClose }: MobileMenuProps) {
 	return (
 		<div className="border-t border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900 md:hidden">
 			<nav className="flex flex-col space-y-2">
-				{menuSections.map((section, sectionIndex) => (
+				{menuSections.map((section, sectionIndex) =>
 					<div key={sectionIndex}>
-						{section.map((link) => (
+						{section.map((link) =>
 							<Link
 								key={link.href}
 								href={link.href}
@@ -23,12 +23,12 @@ export default function MobileMenu({ menuSections, onClose }: MobileMenuProps) {
 							>
 								{link.label}
 							</Link>
-						))}
-						{sectionIndex < menuSections.length - 1 && (
-							<div className="my-2 border-t border-zinc-200 dark:border-zinc-700" />
 						)}
+						{sectionIndex < menuSections.length - 1 &&
+							<div className="my-2 border-t border-zinc-200 dark:border-zinc-700" />
+						}
 					</div>
-				))}
+				)}
 			</nav>
 		</div>
 	);

@@ -42,6 +42,13 @@ const eslintConfig = defineConfig([
 			'comma-spacing': ['error'],
 			'max-depth': ['error'],
 			'object-curly-spacing': ['error', 'always'],
+			'@typescript-eslint/no-unused-vars': [
+				'error',
+				{
+					argsIgnorePattern: '^_',
+					varsIgnorePattern: '^_',
+				},
+			],
 
 			'react/jsx-one-expression-per-line': ['error', { allow: 'none' }],
 		},

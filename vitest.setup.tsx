@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { expect, afterEach, vi } from 'vitest';
+import { afterEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
@@ -12,11 +12,11 @@ vi.mock('next-intl/server', () => ({
 }));
 
 vi.mock('next/link', () => ({
-	default: ({ children, href, ...props }: any) => (
+	default: ({ children, href, ...props }: { children: React.ReactNode; href: string } & React.AnchorHTMLAttributes<HTMLAnchorElement>) =>
 		<a href={href} {...props}>
 			{children}
 		</a>
-	),
+	,
 }));
 
 afterEach(() => {

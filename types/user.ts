@@ -25,7 +25,7 @@ export interface UserDTO {
 	cpf: string;
 	cellphone: string;
 	homephone?: string;
-	birthday: String;
+	birthday: string;
 	isEnabled: boolean;
 
 	isCoordinator: boolean;

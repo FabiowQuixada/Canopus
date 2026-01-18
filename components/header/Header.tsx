@@ -15,7 +15,7 @@ interface HeaderProps {
 export default function Header({ user }: HeaderProps) {
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const t = useTranslations();
-	const menuSections = getMenuForUser(user);
+	const menuSections = getMenuForUser(user, t);
 
 	return (
 		<header className="sticky top-0 z-50 border-b border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
@@ -50,9 +50,9 @@ export default function Header({ user }: HeaderProps) {
 			</div>
 
 			{/* Mobile Navigation */}
-			{isMobileMenuOpen && (
+			{isMobileMenuOpen &&
 				<MobileMenu	menuSections={menuSections}	onClose={() => setIsMobileMenuOpen(false)} />
-			)}
+			}
 		</header>
 	);
 }

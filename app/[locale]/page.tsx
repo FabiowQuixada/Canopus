@@ -3,15 +3,15 @@ import { redirect } from '@/navigation';
 
 export default function Home() {
 	// TODO Use sessiion data;
-	const isUserAuthenticated: Boolean = true;
+	const isUserAuthenticated: boolean = true;
 
 	if (isUserAuthenticated) {
 		// TODO Locale
-        redirect({ 
+		redirect({
 			href: '/account',
 			locale: 'pt-BR'
 		});
-    }
+	}
 
 	return <AuthForm />;
 }

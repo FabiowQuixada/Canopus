@@ -1,4 +1,4 @@
-import { Table, Column, Model, DataType, BeforeCreate, BeforeUpdate, Default, Unique, AllowNull, Length, Is, HasMany } from 'sequelize-typescript';
+import { Table, Column, Model, DataType, BeforeCreate, BeforeUpdate, Default, Unique, AllowNull, Length, Is } from 'sequelize-typescript';
 import * as bcrypt from 'bcrypt';
 import { REGEX, USER } from '../lib/constants';
 
@@ -13,35 +13,35 @@ interface StatusInfo {
 }
 
 @Table({
-  tableName: 'users',
-  timestamps: true,
+	tableName: 'users',
+	timestamps: true,
 })
 export class User extends Model {
   @Column({
-    type: DataType.INTEGER,
-    autoIncrement: true,
-    primaryKey: true,
+  	type: DataType.INTEGER,
+  	autoIncrement: true,
+  	primaryKey: true,
   })
-  declare id: number;
+	declare id: number;
 
   @AllowNull(false)
   @Length({ min: 10, max: 200, msg: 'Name must be between 10 and 200 characters' })
   @Is('onlyLetters', (value: string) => {
-    if (!REGEX.LETTERS_ONLY.test(value)) {
-      throw new Error('Apenas letras são permitidas');
-    }
+  	if (!REGEX.LETTERS_ONLY.test(value)) {
+  		throw new Error('Apenas letras são permitidas');
+  	}
   })
   @Column(DataType.STRING)
   declare name: string;
 
   @Length({ max: 50 })
   @Is('validNickname', (value: string) => {
-    if (value && !REGEX.LETTERS_ONLY.test(value)) {
-      throw new Error('Apenas letras são permitidas');
-    }
-    if (value && !REGEX.TWO_WORDS.test(value)) {
-      throw new Error('Apelido deve ter pelo menos dois nomes');
-    }
+  	if (value && !REGEX.LETTERS_ONLY.test(value)) {
+  		throw new Error('Apenas letras são permitidas');
+  	}
+  	if (value && !REGEX.TWO_WORDS.test(value)) {
+  		throw new Error('Apelido deve ter pelo menos dois nomes');
+  	}
   })
   @Column(DataType.STRING)
   declare nickname?: string;
@@ -49,9 +49,9 @@ export class User extends Model {
   @AllowNull(false)
   @Unique
   @Is('email', (value: string) => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      throw new Error('Formato de e-mail inválido');
-    }
+  	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+  		throw new Error('Formato de e-mail inválido');
+  	}
   })
   @Column(DataType.STRING)
   declare email: string;
@@ -165,25 +165,25 @@ export class User extends Model {
 
   // Virtual properties
   get isActive(): boolean {
-    // Implement time off logic
-    return true;
+  	// Implement time off logic
+  	return true;
   }
 
   get status(): StatusInfo {
-    let description: string;
-    let icon: string;
+  	let description: string;
+  	let icon: string;
 
-    // TODO extract to somewhere else
-    if (!this.isEnabled) {
-      description = 'Desabilitado';
-      icon = `<div title="${description}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-danger bi bi-person-fill-x ms-3 me-1" viewBox="0 0 16 16"><path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"></path><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m-.646-4.854.646.647.646-.647a.5.5 0 0 1 .708.708l-.647.646.647.646a.5.5 0 0 1-.708.708l-.646-.647-.646.647a.5.5 0 0 1-.708-.708l.647-.646-.647-.646a.5.5 0 0 1 .708-.708"></path></svg></div>`;
-    } else if (this.isActive) {
-      description = 'Ativo';
-      icon = `<div title="${description}"><svg class="text-success bi bi-person-fill-check ms-3 me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0"></path><path d="M2 13c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"></path></svg></div>`;
-    } else {
-      description = 'Inativo';
-      icon = `<div title="${description}"><svg class="text-inactive bi bi-person-fill-x ms-3 me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"></path><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m-.646-4.854.646.647.646-.647a.5.5 0 0 1 .708.708l-.647.646.647.646a.5.5 0 0 1-.708.708l-.646-.647-.646.647a.5.5 0 0 1-.708-.708l.647-.646-.647-.646a.5.5 0 0 1 .708-.708"></path></svg></div>`;
-    }
+  	// TODO extract to somewhere else
+  	if (!this.isEnabled) {
+  		description = 'Desabilitado';
+  		icon = `<div title="${description}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-danger bi bi-person-fill-x ms-3 me-1" viewBox="0 0 16 16"><path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"></path><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m-.646-4.854.646.647.646-.647a.5.5 0 0 1 .708.708l-.647.646.647.646a.5.5 0 0 1-.708.708l-.646-.647-.646.647a.5.5 0 0 1-.708-.708l.647-.646-.647-.646a.5.5 0 0 1 .708-.708"></path></svg></div>`;
+  	} else if (this.isActive) {
+  		description = 'Ativo';
+  		icon = `<div title="${description}"><svg class="text-success bi bi-person-fill-check ms-3 me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0"></path><path d="M2 13c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"></path></svg></div>`;
+  	} else {
+  		description = 'Inativo';
+  		icon = `<div title="${description}"><svg class="text-inactive bi bi-person-fill-x ms-3 me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"></path><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m-.646-4.854.646.647.646-.647a.5.5 0 0 1 .708.708l-.647.646.647.646a.5.5 0 0 1-.708.708l-.646-.647-.646.647a.5.5 0 0 1-.708-.708l.647-.646-.647-.646a.5.5 0 0 1 .708-.708"></path></svg></div>`;
+  	}
 
   	return {
   		description,
@@ -197,65 +197,65 @@ export class User extends Model {
   @BeforeCreate
   @BeforeUpdate
   static async hashPassword(instance: User) {
-    if (instance.changed('password') && instance.password && !instance.password.startsWith('$2b$')) {
-      if (!REGEX.PASSWORD.test(instance.password)) {
-        throw new Error('Senha deve conter maiúsculas, minúsculas, número e caractere especial');
-      }
-      instance.password = await bcrypt.hash(instance.password, 10);
-    }
+  	if (instance.changed('password') && instance.password && !instance.password.startsWith('$2b$')) {
+  		if (!REGEX.PASSWORD.test(instance.password)) {
+  			throw new Error('Senha deve conter maiúsculas, minúsculas, número e caractere especial');
+  		}
+  		instance.password = await bcrypt.hash(instance.password, 10);
+  	}
   }
 
   // Instance methods
   getInitials(): string {
-    return this.name
-      .split(' ')
-      .map((n) => n[0])
-      .join('')
-      .toUpperCase()
-      .slice(0, 2);
+  	return this.name
+  		.split(' ')
+  		.map((n) => n[0])
+  		.join('')
+  		.toUpperCase()
+  		.slice(0, 2);
   }
 
   isCoordinator(): boolean {
-    return this.role === USER.ROLE.COORDINATOR.value;
+  	return this.role === USER.ROLE.COORDINATOR.value;
   }
 
   isCoordinatorOf(department: any): boolean {
-    return this.isCoordinator() && this.departmentId === department.id;
+  	return this.isCoordinator() && this.departmentId === department.id;
   }
 
   isDirector(): boolean {
-    return this.role === USER.ROLE.DIRECTOR.value;
+  	return this.role === USER.ROLE.DIRECTOR.value;
   }
 
   isVicePresident(): boolean {
-    return this.role === USER.ROLE.VICE_PRESIDENT.value;
+  	return this.role === USER.ROLE.VICE_PRESIDENT.value;
   }
 
   isPresident(): boolean {
-    return this.role === USER.ROLE.PRESIDENT.value;
+  	return this.role === USER.ROLE.PRESIDENT.value;
   }
 
   isAdmin(): boolean {
-    return (
-      this.isCoordinator() ||
+  	return (
+  		this.isCoordinator() ||
       this.isDirector() ||
       this.isPresident() ||
       this.isVicePresident() ||
       this.isSuperAdmin()
-    );
+  	);
   }
 
   isSuperAdmin(): boolean {
-    return this.role === USER.ROLE.SUPER_ADMIN.value;
+  	return this.role === USER.ROLE.SUPER_ADMIN.value;
   }
 
   getDepartmentName(): string {
-    // Implement department name logic
-    return '--';
+  	// Implement department name logic
+  	return '--';
   }
 
   toString(): string {
-    return this.nickname || this.name.split(' ')[0];
+  	return this.nickname || this.name.split(' ')[0];
   }
 
   async toDto() {

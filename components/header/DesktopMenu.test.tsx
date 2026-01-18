@@ -17,8 +17,8 @@ describe('DesktopMenu Component', () => {
 
 		expect(screen.getByText(mockUser.name)).toBeInTheDocument();
 	});
-	
-    it('renders user avatar', () => {
+
+	it('renders user avatar', () => {
 		render(<DesktopMenu user={mockUser} menuSections={menuSections} />);
 
 		expect(screen.getByText(mockUser.initials)).toBeInTheDocument();
@@ -26,16 +26,16 @@ describe('DesktopMenu Component', () => {
 
 	it('does not show dropdown menu initially', () => {
 		render(<DesktopMenu user={mockUser} menuSections={menuSections} />);
-		
+
 		expect(screen.queryByText('Header.Menu.profile')).not.toBeInTheDocument();
 	});
 
 	it('shows dropdown menu when button is clicked', () => {
 		render(<DesktopMenu user={mockUser} menuSections={menuSections} />);
-		
+
 		const button = screen.getByText(mockUser.name).closest('button');
 		fireEvent.click(button!);
-		
+
 		expect(screen.getByText('Header.Menu.profile')).toBeInTheDocument();
 		expect(screen.getByText('Header.Menu.punches')).toBeInTheDocument();
 		expect(screen.getByText('Header.Menu.kanban')).toBeInTheDocument();
@@ -43,25 +43,25 @@ describe('DesktopMenu Component', () => {
 
 	it('displays user email in dropdown', () => {
 		render(<DesktopMenu user={mockUser} menuSections={menuSections} />);
-		
+
 		const button = screen.getByText(mockUser.name).closest('button');
 		fireEvent.click(button!);
-		
+
 		expect(screen.getByText(mockUser.email)).toBeInTheDocument();
 	});
 
 	it('closes dropdown when clicking outside', async () => {
 		render(<DesktopMenu user={mockUser} menuSections={menuSections} />);
-		
+
 		// Open menu
 		const button = screen.getByText(mockUser.name).closest('button');
 		fireEvent.click(button!);
-		
+
 		expect(screen.getByText('Header.Menu.profile')).toBeInTheDocument();
-		
+
 		// Click outside
 		fireEvent.mouseDown(document.body);
-		
+
 		// Menu should close
 		await waitFor(() => {
 			expect(screen.queryByText(mockUser.email)).not.toBeInTheDocument();
@@ -70,35 +70,35 @@ describe('DesktopMenu Component', () => {
 
 	it('renders menu items as links with correct hrefs', () => {
 		render(<DesktopMenu user={mockUser} menuSections={menuSections} />);
-		
+
 		const button = screen.getByText(mockUser.name).closest('button');
 		fireEvent.click(button!);
-		
+
 		const link = screen.getByText('Header.Menu.profile').closest('a');
 		expect(link).toHaveAttribute('href', '/account/profile');
 	});
 
 	it('renders separators between menu sections', () => {
 		const { container } = render(<DesktopMenu user={mockUser} menuSections={menuSections} />);
-		
+
 		const button = screen.getByText(mockUser.name).closest('button');
 		fireEvent.click(button!);
-		
+
 		const separators = container.querySelectorAll('.border-t');
 		expect(separators.length).toBeGreaterThan(1);
 	});
 
 	it('toggles chevron rotation when menu opens/closes', () => {
 		const { container } = render(<DesktopMenu user={mockUser} menuSections={menuSections} />);
-		
+
 		const button = screen.getByText(mockUser.name).closest('button');
 		const chevron = container.querySelector('svg:last-of-type');
-		
+
 		expect(chevron).not.toHaveClass('rotate-180');
-		
+
 		fireEvent.click(button!);
 		expect(chevron).toHaveClass('rotate-180');
-		
+
 		fireEvent.click(button!);
 		expect(chevron).not.toHaveClass('rotate-180');
 	});

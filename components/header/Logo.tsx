@@ -14,7 +14,9 @@ export default function Logo() {
 			<div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white font-semibold">
 				{t('Header.appName').charAt(0)}
 			</div>
-			<span className="hidden sm:inline">{t('Header.appName')}</span>
+			<span className="hidden sm:inline">
+				{t('Header.appName')}
+			</span>
 		</Link>
 	);
 }
