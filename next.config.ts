@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
 			},
 		],
 	},
+	// TODO Whats does it do?
+	serverExternalPackages: ['sqlite3', 'sequelize', 'sequelize-typescript'],
 };
 
 const withNextIntl = createNextIntlPlugin('./request.ts');

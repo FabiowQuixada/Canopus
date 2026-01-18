@@ -42,3 +42,9 @@ next-env.d.ts
 
 # Local images that can be uploaded by users when not connecting to AWS S3
 /public/images/local/*
+
+# Temporary local SQLite Database
+*.db
+*.db-journal
+*.db-shm
+*.db-wal

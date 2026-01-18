@@ -2,18 +2,27 @@ import fs from 'fs';
 import path from 'path';
 import process from 'process';
 import { Sequelize } from 'sequelize';
-import { fileURLToPath, pathToFileURL } from 'url';
-import configJson from '../config/config.json' assert { type: 'json' };
+import { fileURLToPath } from 'url';
+import { createRequire } from 'module';
+import dbConfig from '../config/database.js';
+
+// TODO Understand this File
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const basename = path.basename(__filename);
+const requireModule = createRequire(import.meta.url);
 const env = process.env.NODE_ENV || 'development';
-const config = configJson[env];
+const config = dbConfig[env];
 const db = {};
 
 let sequelize;
-if (config.use_env_variable) {
+// TODO Remove SQLite support Support sqlite config which doesn't define database/username/password
+if (config.dialect === 'sqlite') {
+	sequelize = new Sequelize({
+		...config
+	});
+} else if (config.use_env_variable) {
 	sequelize = new Sequelize(process.env[config.use_env_variable], config);
 } else {
 	sequelize = new Sequelize(config.database, config.username, config.password, config);
@@ -31,8 +40,8 @@ const modelFiles = fs
 	});
 
 for (const file of modelFiles) {
-	const modulePath = pathToFileURL(path.join(__dirname, file)).href;
-	const modelModule = await import(modulePath);
+	const modulePath = path.join(__dirname, file);
+	const modelModule = requireModule(modulePath);
 	const modelFactory = modelModule.default ?? modelModule;
 	const model = modelFactory(sequelize, Sequelize.DataTypes);
 	db[model.name] = model;

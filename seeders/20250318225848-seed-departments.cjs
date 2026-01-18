@@ -1,7 +1,5 @@
 module.exports = {
 	async up (queryInterface, Sequelize) {
-
-
 		const dayjs = require('dayjs');
 		const { DEPARTMENT } = await import('../lib/constants.js');
 
@@ -60,7 +58,7 @@ module.exports = {
 
 		// GRU Subprograms;
 		await queryInterface.bulkInsert('departments', gruSubProgramsData.map(subProgramName => ({
-			type               : DEPARTMENT.TYPES.SUBPROGRAM.value,
+			type               : DEPARTMENT.TYPES.PROGRAM.value,
 			name               : subProgramName,
 			description        : subProgramName,
 			parentDepartmentId : gruDepartment.id,
@@ -70,7 +68,7 @@ module.exports = {
 
 		// GTAR Subprograms;
 		await queryInterface.bulkInsert('departments', gtarSubProgramsData.map(subProgramName => ({
-			type               : DEPARTMENT.TYPES.SUBPROGRAM.value,
+			type               : DEPARTMENT.TYPES.PROGRAM.value,
 			name               : subProgramName,
 			description        : subProgramName,
 			parentDepartmentId : gtarDepartment.id,

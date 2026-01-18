@@ -9,29 +9,46 @@ if (fs.existsSync(envLocalPath)) {
 	dotenv.config();
 }
 
+const useLocalDatabase = process.env.USE_LOCAL_DATABASE === 'true';
+
+let username = process.env.DB_USERNAME || process.env.DB_USER;
+let password = process.env.DB_PASSWORD;
+let database = process.env.DB_NAME;
+let host     = process.env.DB_HOST;
+let port     = Number(process.env.DB_PORT) || 3306;
+
+if (useLocalDatabase) {
+	username = process.env.LOCAL_DB_USERNAME;
+	password = process.env.LOCAL_DB_PASSWORD;
+	database = process.env.LOCAL_DB_NAME;
+	host     = process.env.LOCAL_DB_HOST;
+	port     = Number(process.env.LOCAL_DB_PORT) || 3306;
+}
+
 const config = {
 	development: {
-		username: process.env.DB_USERNAME || process.env.DB_USER || 'root',
-		password: process.env.DB_PASSWORD ?? null,
-		database: process.env.DB_NAME || 'canopus_dev',
-		host: process.env.DB_HOST || '127.0.0.1',
-		port: Number(process.env.DB_PORT) || 3306,
-		dialect: 'mysql'
+		// username,
+		// password,
+		// database: database + '_dev',
+		// host,
+		// port,
+		dialect: 'sqlite',
+		storage: './canopus_dev.db'
 	},
 	test: {
-		username: process.env.DB_USERNAME || process.env.DB_USER || 'root',
-		password: process.env.DB_PASSWORD ?? null,
-		database: process.env.DB_NAME || 'canopus_test',
-		host: process.env.DB_HOST || '127.0.0.1',
-		port: Number(process.env.DB_PORT) || 3306,
+		username,
+		password,
+		database: database + '_stg',
+		host,
+		port,
 		dialect: 'mysql'
 	},
 	production: {
-		username: process.env.DB_USERNAME || process.env.DB_USER,
-		password: process.env.DB_PASSWORD,
-		database: process.env.DB_NAME,
-		host: process.env.DB_HOST,
-		port: Number(process.env.DB_PORT) || 3306,
+		username,
+		password,
+		database: database + '_prod',
+		host,
+		port,
 		dialect: 'mysql',
 		dialectOptions: {
 			ssl: {
