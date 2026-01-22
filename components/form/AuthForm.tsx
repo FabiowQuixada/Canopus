@@ -28,7 +28,9 @@ export default function AuthForm() {
 					<ErrorMessage {...state} />
 					<SubmitButton
 						label={t('Form.Buttons.signIn')}
-						loadingLabel={t('Form.Buttons.signingIn')} />
+						loadingLabel={t('Form.Buttons.signingIn')}
+						isFullWidth={true}
+					/>
 				</form>
 			</div>
 		</div>
