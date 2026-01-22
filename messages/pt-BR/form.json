@@ -4,9 +4,129 @@
       "title": "Entrar",
       "description": "Use seu e-mail e senha para continuar."
     },
+    "Profile": {
+      "title": "Editar Perfil",
+      "description": "Atualize suas informações pessoais.",
+      "Sections": {
+        "basicInfo": "Informações Básicas",
+        "educationAndProfession": "Educação e Profissão",
+        "socialIdentity": "Identidade Social",
+        "healthAndSafety": "Saúde e Segurança",
+        "organization": "Organização",
+        "address": "Endereço"
+      }
+    },
     "Buttons": {
       "signIn": "Entrar",
-      "signingIn": "Entrando…"
+      "signingIn": "Entrando…",
+      "save": "Salvar",
+      "saving": "Salvando…"
+    },
+    "Fields": {
+      "Common": {
+        "required": "Campo obrigatório",
+        "invalidDate": "Data inválida",
+        "select": ""
+      },
+      "name": {
+        "label": "Nome Completo",
+        "placeholder": "Seu nome completo",
+        "errors": {
+          "required": "Campo obrigatório"
+        }
+      },
+      "nickName": {
+        "label": "Prefiro ser chamado(a) de",
+        "placeholder": "Como prefere ser chamado(a)"
+      },
+      "cpf": {
+        "label": "CPF",
+        "placeholder": "000.000.000-00",
+        "errors": {
+          "invalid": "CPF inválido"
+        }
+      },
+      "nationality": {
+        "label": "Nacionalidade"
+      },
+      "email": {
+        "label": "E-mail",
+        "errors": { "invalid": "E-mail inválido" }
+      },
+      "cellphone": {
+        "label": "Celular",
+        "placeholder": "(XX) X XXXX-XXXX",
+        "errors": { "invalid": "Celular inválido" }
+      },
+      "homephone": {
+        "label": "Telefone Fixo",
+        "placeholder": "(XX) XXXX-XXXX",
+        "errors": { "invalid": "Telefone inválido" }
+      },
+      "birthday": {
+        "label": "Data de Nascimento",
+        "placeholder": "DD/MM/AAAA",
+        "errors": { "invalid": "Data inválida" }
+      },
+      "role": {
+        "label": "Cargo"
+      },
+      "maritalStatus": {
+        "label": "Estado Civil"
+      },
+      "educationLevel": {
+        "label": "Escolaridade"
+      },
+      "race": {
+        "label": "Raça"
+      },
+      "gender": {
+        "label": "Gênero"
+      },
+      "isPersonWithDisability": {
+        "label": "É pessoa PCD?",
+        "placeholder": "Selecione"
+      },
+      "disabilityType": {
+        "label": "Tipo de Deficiência"
+      },
+      "contactName": {
+        "label": "Contato de Emergência"
+      },
+      "contactPhone": {
+        "label": "Tel. do Contato de Emergência",
+        "errors": {
+          "invalid": "Telefone inválido"
+        }
+      },
+      "dietaryRestrictions": {
+        "label": "Restrições Alimentares"
+      },
+      "medicalConditions": {
+        "label": "Condições Médicas"
+      },
+      "department": {
+        "label": "Área de Atuação"
+      },
+      "admissionDate": {
+        "label": "Entrada na Organização",
+        "placeholder": "DD/MM/AAAA",
+        "errors": { "invalid": "Data inválida" }
+      },
+      "acceptsEmailNotification": {
+        "label": "Receber Notificações por E-mail",
+        "placeholder": "Selecione",
+        "errors": {}
+      },
+      "address": {
+        "label": "Endereço"
+      },
+      "neighborhood": {
+        "label": "Bairro"
+      },
+      "city": {
+        "label": "Município"
+      }
     }
   }
 }
