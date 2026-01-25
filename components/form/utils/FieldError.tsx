@@ -1,5 +1,3 @@
-'use client';
-
 type FieldErrorProps = {
 	error: string | undefined;
 };

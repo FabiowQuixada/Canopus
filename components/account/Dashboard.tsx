@@ -1,5 +1,3 @@
-'use client';
-
 import { useTranslations } from 'next-intl';
 import Card from './Card';
 import PageHeader from './PageHeader';

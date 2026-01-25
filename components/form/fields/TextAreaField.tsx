@@ -1,5 +1,3 @@
-'use client';
-
 import FieldLabel from '../utils/FieldLabel';
 import FieldError from '../utils/FieldError';
 import FieldWrapper from '../utils/FieldWrapper';

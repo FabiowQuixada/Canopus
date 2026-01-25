@@ -1,5 +1,3 @@
-'use client';
-
 import InputField from './InputField';
 
 type FieldProps = {

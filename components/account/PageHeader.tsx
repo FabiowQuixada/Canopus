@@ -1,5 +1,3 @@
-'use client';
-
 type PageHeaderProps = {
 	title: string;
 	description: string;

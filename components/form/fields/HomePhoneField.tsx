@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { REGEX } from '@/lib/constants';
 import { useTranslations } from 'next-intl';

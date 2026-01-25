@@ -1,5 +1,3 @@
-'use client';
-
 type ProfileSectionProps = {
 	title?: string;
 	children: React.ReactNode;
