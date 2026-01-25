@@ -14,6 +14,7 @@ import SelectField from '@/components/form/fields/SelectField';
 import TextAreaField from '@/components/form/fields/TextAreaField';
 import { USER, BOOLEAN, getDropDownOptions } from '@/lib/constants';
 import ProfileSection from './ProfileSection';
+import UserDisabilityFieldSet from '../form/fields/UserDisabilityFieldSet';
 
 export default function ProfileForm() {
 	const [_state, formAction] = useActionState(async () => ({ ok: true }), { ok: true });
@@ -119,16 +120,7 @@ export default function ProfileForm() {
 			{/* Health and Safety */}
 			<ProfileSection title={t('Form.Profile.Sections.healthAndSafety')}>
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-					<SelectField
-						name="isPersonWithDisability"
-						label={t('Form.Fields.isPersonWithDisability.label')}
-						options={getDropDownOptions(BOOLEAN)}
-					/>
-					<SelectField
-						name="disabilityType"
-						label={t('Form.Fields.disabilityType.label')}
-						options={getDropDownOptions(USER.DISABILITY_TYPE)}
-					/>
+					<UserDisabilityFieldSet />
 					<InputField
 						name="contactName"
 						label={t('Form.Fields.contactName.label')}
