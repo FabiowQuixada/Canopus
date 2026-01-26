@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { UserDTO } from '@/types/user';
-import { MenuItem } from '@/types/menu-item';
+import { MenuItem } from '@/lib/menu-utils';
 
 interface DesktopMenuProps {
   user: UserDTO;

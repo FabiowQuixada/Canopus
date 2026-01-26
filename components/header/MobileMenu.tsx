@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MenuItem } from '@/types/menu-item';
+import { MenuItem } from '@/lib/menu-utils';
 
 interface MobileMenuProps {
 	menuSections: MenuItem[][];

@@ -1,7 +1,11 @@
 import type { UserDTO } from '@/types/user';
-import { MenuItem } from '@/types/menu-item';
 
 type TranslateFn = (key: string) => string;
+
+export type MenuItem = {
+	href: string;
+	label: string;
+};
 
 const identity: TranslateFn = (key) => key;
 

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { getMenuForUser } from './menu-utils';
+import { getMenuForUser, type MenuItem } from './menu-utils';
 import { createUser, createCoordinatorUser } from '@/__tests__/factories/userFactory';
-import { MenuItem } from '@/types/menu-item';
 
 describe('getMenuForUser', () => {
 	it('returns base menu items for all users', () => {
