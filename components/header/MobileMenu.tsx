@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { MenuItem } from '@/lib/menu-utils';
+import SignoutButton from '../form/buttons/SignoutButton';
 
 interface MobileMenuProps {
 	menuSections: MenuItem[][];
@@ -27,6 +30,9 @@ export default function MobileMenu({ menuSections, onClose }: MobileMenuProps) {
 						}
 					</div>
 				)}
+				<div className="my-1 border-t border-zinc-200 dark:border-zinc-700" />
+				{/* TODO: Style doesn't match other items' */}
+				<SignoutButton />
 			</nav>
 		</div>
 	);

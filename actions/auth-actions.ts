@@ -34,3 +34,17 @@ export async function signin(_state: Response, formData: FormData): Promise<Resp
 
 	return { ok: false, error: 'Invalid credentials' };
 }
+
+export async function signout(): Promise<Response> {
+	try {
+		// TODO
+    return { ok: true };
+  } catch (e) {
+    console.error('Sign out error:', e);
+    return { 
+			ok: false,
+			// TODO Translate
+			error: 'An error occurred during sign out'
+		};
+  }
+}

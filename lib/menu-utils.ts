@@ -42,10 +42,11 @@ export const getMenuForUser = (user: UserDTO, t: TranslateFn = identity): MenuIt
 		}]);
 	}
 
-	menuList.push([{
-		href  : '/signout',
-		label : t('Header.Menu.signout')
-	}]);
+	// TODO Try to get it from here instead of using a button directly in the menus
+	// menuList.push([{
+	// 	href  : '/signout',
+	// 	label : t('Header.Menu.signout')
+	// }]);
 
 	return menuList;
 };

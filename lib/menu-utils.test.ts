@@ -31,22 +31,11 @@ describe('getMenuForUser', () => {
 		});
 	});
 
-	it('includes sign out menu item for all users', () => {
-		const user = createUser();
-		const menu = getMenuForUser(user);
-		const lastMenu = menu[menu.length - 1];
-
-		expect(lastMenu).toContainEqual({
-			href: '/signout',
-			label: 'Header.Menu.signout',
-		});
-	});
-
 	it('includes coordinator menu items when user is coordinator', () => {
 		const user = createCoordinatorUser();
 		const menu = getMenuForUser(user);
 
-		expect(menu).toHaveLength(4);
+		expect(menu).toHaveLength(3);
 		expect(menu[2]).toContainEqual({
 			href: '/users',
 			label: 'Header.Menu.members',

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { UserDTO } from '@/types/user';
 import { MenuItem } from '@/lib/menu-utils';
+import SignoutButton from '../form/buttons/SignoutButton';
 
 interface DesktopMenuProps {
   user: UserDTO;
@@ -15,7 +16,6 @@ export default function DesktopMenu({ user, menuSections }: DesktopMenuProps) {
 	const [isOpen, setIsOpen] = useState(false);
 	const menuRef = useRef<HTMLDivElement>(null);
 
-	// Close menu when clicking outside
 	useEffect(() => {
 		const handleClickOutside = (event: MouseEvent) => {
 			if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -89,25 +89,26 @@ export default function DesktopMenu({ user, menuSections }: DesktopMenuProps) {
           			{user.email}
           		</p>
           	</div>
-          	<div className="py-1">
-          		{menuSections.map((section, sectionIndex) =>
-          			<div key={sectionIndex}>
-          				{section.map((item) =>
-          					<Link
-          						key={item.href}
-          						href={item.href}
-          						onClick={() => setIsOpen(false)}
-          						className="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-700"
-          					>
-          						{item.label}
-          					</Link>
-          				)}
-          				{sectionIndex < menuSections.length - 1 &&
-                    <div className="my-1 border-t border-zinc-200 dark:border-zinc-700" />
-          				}
-          			</div>
-          		)}
-          	</div>
+	        	<div className="py-1">
+	        		{menuSections.map((section, sectionIndex) =>
+	        			<div key={sectionIndex}>
+	        				{section.map((item) =>
+	        					<Link
+											key={item.href}
+											href={item.href}
+											onClick={() => setIsOpen(false)}
+											className="block px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-700"
+										>
+											{item.label}
+										</Link>
+									)}
+	        				{sectionIndex < menuSections.length - 1 &&
+	                    <div className="my-1 border-t border-zinc-200 dark:border-zinc-700" />
+	        				}
+	        			</div>
+	        		)}
+	        	</div>
+						<SignoutButton />
           </div>
 				}
 			</div>

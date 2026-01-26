@@ -85,7 +85,7 @@ describe('DesktopMenu Component', () => {
 		fireEvent.click(button!);
 
 		const separators = container.querySelectorAll('.border-t');
-		expect(separators.length).toBeGreaterThan(1);
+		expect(separators.length).toBeGreaterThanOrEqual(1);
 	});
 
 	it('toggles chevron rotation when menu opens/closes', () => {
