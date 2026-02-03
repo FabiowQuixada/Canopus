@@ -15,3 +15,8 @@ export const getFormattedCellphone = (phoneNumber: string): string => {
 			return p4 ? `${p1} ${p2} ${p3}-${p4}` : `${p1} ${p2} ${p3}`;
 		});
 };
+
+export const isValidEmail = (email: string): boolean => {
+	const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	return emailRegex.test(email);
+}

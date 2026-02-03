@@ -1,15 +1,15 @@
 import AuthForm from '@/components/form/AuthForm';
+import { getAuthenticatedUser } from '@/lib/session';
 import { redirect } from '@/navigation';
 
-export default function Home() {
-	// TODO Use sessiion data;
-	const isUserAuthenticated: boolean = true;
+export default async function Home() {
+	const auth = await getAuthenticatedUser();
 
-	if (isUserAuthenticated) {
-		// TODO Locale
+	if (auth?.user) {
 		redirect({
 			href: '/account',
-			locale: 'pt-BR'
+			// TODO Locale
+			locale: 'pt-BR',
 		});
 	}
 

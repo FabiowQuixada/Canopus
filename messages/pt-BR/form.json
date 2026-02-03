@@ -4,6 +4,14 @@
       "title": "Entrar",
       "description": "Use seu e-mail e senha para continuar."
     },
+    "Messages": {
+      "success": "Dados salvos com sucesso",
+      "fieldError": "Verifique os erros nos campos destacados por favor",
+      "unknownError": "Ocorreu um erro inesperado. Contate o administrador",
+      "userNotFound": "Usuário não encontrado",
+      "unauthorized": "Você não tem permissão para realizar esta ação",
+      "invalidCredentials": "E-mail ou senha inválidos"
+    },
     "Profile": {
       "title": "Editar Perfil",
       "description": "Atualize suas informações pessoais.",

@@ -32,6 +32,7 @@ vi.mock('next/navigation', () => ({
 		back: vi.fn(),
 		forward: vi.fn(),
 	}),
+	redirect: vi.fn(),
 }));
 
 afterEach(() => {

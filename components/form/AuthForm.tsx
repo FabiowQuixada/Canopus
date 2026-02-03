@@ -21,7 +21,10 @@ export default function AuthForm() {
 					description={t('Form.Auth.description')}
 				/>
 
-				<form className="mt-6 space-y-4" action={formAction}>
+				<form 
+					className="mt-6 space-y-4"
+					action={formAction}
+					noValidate>
 					<EmailField label={t('Model.User.Fields.email')} />
 					<PasswordField required={true} label={t('Model.User.Fields.password')} />
 

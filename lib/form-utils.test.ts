@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getFormattedHomePhone, getFormattedCellphone } from './form-utils';
+import { getFormattedHomePhone, getFormattedCellphone, isValidEmail } from './form-utils';
 
 describe('getFormattedHomePhone', () => {
 	it('formats 10-digit phone number as (XX) XXXX-XXXX', () => {
@@ -114,5 +114,27 @@ describe('getFormattedCellphone', () => {
 
 	it('includes hyphen before last 4 digits', () => {
 		expect(getFormattedCellphone('11987654321')).toContain('-4321');
+	});
+});
+
+describe('isValidEmail', () => {
+	it('accepts valid email addresses', () => {
+		expect(isValidEmail('user@example.com')).toBe(true);
+		expect(isValidEmail('first.last+tag@sub.domain.co')).toBe(true);
+	});
+
+	it('rejects missing @ or domain parts', () => {
+		expect(isValidEmail('userexample.com')).toBe(false);
+		expect(isValidEmail('user@')).toBe(false);
+		expect(isValidEmail('@example.com')).toBe(false);
+	});
+
+	it('rejects whitespace in email', () => {
+		expect(isValidEmail('user name@example.com')).toBe(false);
+		expect(isValidEmail('user@example .com')).toBe(false);
+	});
+
+	it('rejects missing top-level domain', () => {
+		expect(isValidEmail('user@example')).toBe(false);
 	});
 });
