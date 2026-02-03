@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "db:setup": "npx sequelize-cli db:migrate && npx sequelize-cli db:seed:all",
+    "db:gen-migration": "npx sequelize-cli migration:generate --name migration-skeleton",
+    "db:migrate": "npx sequelize-cli db:migrate",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
