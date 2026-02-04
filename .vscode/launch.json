@@ -21,6 +21,23 @@
       "restart": false,
       "localRoot": "${workspaceFolder}",
       "remoteRoot": null
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Playwright: Run Single Headed Test",
+      "program": "${workspaceFolder}/node_modules/@playwright/test/cli.js",
+      "args": [
+        "test",
+        "tests/testfile.spec.ts",
+        "-g",
+        "test-name",
+        "--headed",
+        "--project=chromium"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
     }
   ]
 }
