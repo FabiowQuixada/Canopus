@@ -10,7 +10,16 @@ if (fs.existsSync(envLocalPath)) {
 	dotenv.config();
 }
 
+const useLocalImageManager = process.env.USE_LOCAL_IMAGE_MANAGER === 'true';
+
 export const uploadFile = async (file: File) => {
+	if (useLocalImageManager) {
+		const localImagePath = path.resolve(process.cwd(), 'public', 'images', file.name);
+		const arrayBuffer = await file.arrayBuffer();
+		fs.writeFileSync(localImagePath, Buffer.from(arrayBuffer));
+		return;
+	}
+
 	const s3 = new S3({
 		region: process.env.AWS_REGION,
 	});
@@ -26,5 +35,9 @@ export const uploadFile = async (file: File) => {
 };
 
 export const getFileUrl = (fileKey: string) => {
+	if (useLocalImageManager) {
+		return `/images/local/${fileKey}`;
+	}
+
 	return `${process.env.AWS_BUCKET_URL}/${fileKey}`;
 };

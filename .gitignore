@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local images that can be uploaded by users when not connecting to AWS S3
+/public/images/local/*
