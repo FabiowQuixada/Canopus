@@ -15,10 +15,14 @@ import TextAreaField from '@/components/form/fields/TextAreaField';
 import { USER, BOOLEAN, getDropDownOptions } from '@/lib/constants';
 import ProfileSection from './ProfileSection';
 import UserDisabilityFieldSet from '../form/fields/UserDisabilityFieldSet';
+import { useUser } from '@/components/providers/UserProvider';
 
 export default function ProfileForm() {
 	const [_state, formAction] = useActionState(async () => ({ ok: true }), { ok: true });
 	const t = useTranslations();
+	const user = useUser();
+	const { SUPER_ADMIN, ...roleWithoutSuper } = USER.ROLE;
+	const ROLE_OPTIONS = user.isSuperAdmin ? USER.ROLE : roleWithoutSuper;
 
 	return (
 		<form 
@@ -170,7 +174,7 @@ export default function ProfileForm() {
 					<SelectField
 						name="role"
 						label={t('Form.Fields.role.label')}
-						options={getDropDownOptions(USER.ROLE)}
+						options={getDropDownOptions(ROLE_OPTIONS)}
 					/>
 					<InputField
 						name="department"

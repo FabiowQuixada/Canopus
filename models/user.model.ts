@@ -270,6 +270,7 @@ export class User extends Model {
       birthday: this.birthday?.toISOString() ?? '',
       isEnabled: this.isEnabled,
       isCoordinator: this.isCoordinator(),
+      isSuperAdmin : this.isSuperAdmin(),
       initials: this.getInitials(),
     };
   }

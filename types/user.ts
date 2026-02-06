@@ -27,7 +27,7 @@ export interface UserDTO {
 	homephone?: string;
 	birthday: string;
 	isEnabled: boolean;
-
+	isSuperAdmin: boolean;
 	isCoordinator: boolean;
 	initials: string;
 };
