@@ -5,7 +5,7 @@
 import { Response } from '@/components/form/types';
 import { getModel } from '@/lib/database';
 import * as bcrypt from 'bcrypt';
-import { createSession, invalidateAllSessions } from '@/lib/session';
+import { createSession, invalidateAllSessions, invalidateSession, getAuthenticatedUser } from '@/lib/session';
 import { setSessionCookie, clearSessionCookie } from '@/lib/cookies';
 import { redirect } from 'next/navigation';
 import { isValidEmail } from '@/lib/form-utils';
@@ -59,7 +59,19 @@ export async function signin(_state: Response, formData: FormData): Promise<Resp
 
 export async function signout(): Promise<Response> {
 	try {
+		const auth = await getAuthenticatedUser();
+
 		await clearSessionCookie();
+
+		if (auth?.session?.id) {
+			await invalidateSession(auth.session.id);
+		} else {
+			const userId = auth?.user?.get('id') as number | undefined;
+			if (userId) {
+				await invalidateAllSessions(userId);
+			}
+		}
+
     return { ok: true };
   } catch (e) {
     console.error('Sign out error:', e);

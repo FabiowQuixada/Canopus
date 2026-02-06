@@ -22,7 +22,14 @@ const loadAuthActions = async () => {
 
 	const createSession = vi.fn();
 	const invalidateAllSessions = vi.fn();
-	vi.doMock('@/lib/session', () => ({ createSession, invalidateAllSessions }));
+	const invalidateSession = vi.fn();
+	const getAuthenticatedUser = vi.fn();
+	vi.doMock('@/lib/session', () => ({
+		createSession,
+		invalidateAllSessions,
+		invalidateSession,
+		getAuthenticatedUser,
+	}));
 
 	const setSessionCookie = vi.fn();
 	const clearSessionCookie = vi.fn();
@@ -37,6 +44,8 @@ const loadAuthActions = async () => {
 		compare,
 		createSession,
 		invalidateAllSessions,
+		invalidateSession,
+		getAuthenticatedUser,
 		setSessionCookie,
 		clearSessionCookie,
 		redirectMock: vi.mocked(redirect),
@@ -148,11 +157,19 @@ describe('signin', () => {
 
 describe('signout', () => {
 	it('clears session cookie and returns ok', async () => {
-		const { authActions, clearSessionCookie } = await loadAuthActions();
+		const { 
+			authActions,
+			clearSessionCookie,
+			getAuthenticatedUser,
+			invalidateSession
+		} = await loadAuthActions();
+
+		getAuthenticatedUser.mockResolvedValueOnce({ session: { id: 'session-1' } });
 
 		const result = await authActions.signout();
 
 		expect(clearSessionCookie).toHaveBeenCalled();
+		expect(invalidateSession).toHaveBeenCalledWith('session-1');
 		expect(result).toEqual({ ok: true });
 	});
 

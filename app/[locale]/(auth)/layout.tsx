@@ -1,7 +1,8 @@
 import '../../globals.css';
 import Header from '@/components/header/Header';
-import { UserDTO } from '@/types/user';
-import { getModel } from '@/lib/database';
+import { getAuthenticatedUser } from '@/lib/session';
+import { redirect } from '@/navigation';
+import { User } from '@/models/user.model';
 
 export function generateStaticParams() {
 	// return [{ locale: 'pt-BR' }, { locale: 'en' }];
@@ -13,14 +14,22 @@ export default async function AuthUserLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	const User = await getModel('User');
-	const dbUser = await User.findByPk(1);
-	// TODO Get from session;
-	const user: UserDTO = await dbUser.toDto();
+	const auth = await getAuthenticatedUser();
+
+	if (!auth?.user) {
+		redirect({
+			href: '/',
+			// TODO Locale
+			locale: 'pt-BR',
+		});
+	}
+
+	// TODO Check if "!" is safe here;
+	const user = await (auth!.user as User).toDto();
 
 	return (
 		<>
-			<Header user={user} />
+			{user && <Header user={user} />}
 			{children}
 		</>
 	);
