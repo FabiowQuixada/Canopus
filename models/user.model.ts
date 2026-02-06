@@ -258,7 +258,7 @@ export class User extends Model {
   	return this.nickname || this.name.split(' ')[0];
   }
 
-  async toDto() {
+  toDto() {
     return {
       id: this.id,
       name: this.name,

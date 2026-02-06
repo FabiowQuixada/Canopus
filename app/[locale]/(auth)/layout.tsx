@@ -26,7 +26,7 @@ export default async function AuthUserLayout({
 	}
 
 	// TODO Check if "!" is safe here;
-	const user = await (auth!.user as User).toDto();
+	const user = (auth!.user as User).toDto();
 
 	return (
 		<UserProvider user={user}>
