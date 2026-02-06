@@ -1,5 +1,6 @@
 import '../../globals.css';
 import Header from '@/components/header/Header';
+import { UserProvider } from '@/components/providers/UserProvider';
 import { getAuthenticatedUser } from '@/lib/session';
 import { redirect } from '@/navigation';
 import { User } from '@/models/user.model';
@@ -28,9 +29,9 @@ export default async function AuthUserLayout({
 	const user = await (auth!.user as User).toDto();
 
 	return (
-		<>
-			{user && <Header user={user} />}
+		<UserProvider user={user}>
+			<Header />
 			{children}
-		</>
+		</UserProvider>
 	);
 }

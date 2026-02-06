@@ -5,14 +5,11 @@ import { useTranslations } from 'next-intl';
 import Logo from './Logo';
 import DesktopMenu from './DesktopMenu';
 import MobileMenu from './MobileMenu';
-import type { UserDTO } from '@/types/user';
 import { getMenuForUser } from '@/lib/menu-utils';
+import { useUser } from '@/components/providers/UserProvider';
 
-interface HeaderProps {
-	user: UserDTO;
-}
-
-export default function Header({ user }: HeaderProps) {
+export default function Header() {
+	const user = useUser();
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const t = useTranslations();
 	const menuSections = getMenuForUser(user, t);
