@@ -76,6 +76,9 @@
         "placeholder": "DD/MM/AAAA",
         "errors": { "invalid": "Data inválida" }
       },
+      "profession": {
+        "label": "Profissão"
+      },
       "role": {
         "label": "Cargo"
       },

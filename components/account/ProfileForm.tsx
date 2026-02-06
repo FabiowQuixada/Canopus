@@ -83,10 +83,9 @@ export default function ProfileForm() {
 			{/* Education and Profession */}
 			<ProfileSection title={t('Form.Profile.Sections.educationAndProfession')}>
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-					<SelectField
-						name="role"
-						label={t('Form.Fields.role.label')}
-						options={getDropDownOptions(USER.ROLE)}
+					<InputField
+						name="profession"
+						label={t('Form.Fields.profession.label')}
 					/>
 					<SelectField
 						name="maritalStatus"

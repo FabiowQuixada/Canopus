@@ -269,6 +269,7 @@ export class User extends Model {
       homephone: this.homephone,
       birthday: this.birthday?.toISOString() ?? '',
       isEnabled: this.isEnabled,
+      profession: this.profession,
       isCoordinator: this.isCoordinator(),
       isAdmin : this.isAdmin(),
       isSuperAdmin : this.isSuperAdmin(),
