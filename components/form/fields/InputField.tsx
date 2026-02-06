@@ -10,6 +10,7 @@ type FieldProps = {
   error?: string;
   id?: string;
   required?: boolean;
+	disabled?: boolean;
   type?: string;
   name?: string;
   autoComplete?: string;

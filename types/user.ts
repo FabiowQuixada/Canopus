@@ -28,6 +28,7 @@ export interface UserDTO {
 	birthday: string;
 	isEnabled: boolean;
 	isSuperAdmin: boolean;
+	isAdmin: boolean;
 	isCoordinator: boolean;
 	initials: string;
 };

@@ -174,10 +174,12 @@ export default function ProfileForm() {
 					<SelectField
 						name="role"
 						label={t('Form.Fields.role.label')}
+						disabled={!user.isAdmin}
 						options={getDropDownOptions(ROLE_OPTIONS)}
 					/>
 					<InputField
 						name="department"
+						disabled={!user.isAdmin}
 						label={t('Form.Fields.department.label')}
 					/>
 					<DateField
