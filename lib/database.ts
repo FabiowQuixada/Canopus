@@ -11,7 +11,7 @@ export async function getSequelize() {
 
 		sequelizeInstance = new Sequelize({
 			dialect: 'sqlite',
-			storage: process.env.DB_STORAGE || path.join(process.cwd(), 'canopus_dev.db'),
+			storage: path.join(process.cwd(), 'canopus_dev.db'),
 			logging: process.env.NODE_ENV === 'development' ? console.log : false,
 			models: [User],
 		});
