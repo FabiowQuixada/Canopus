@@ -36,20 +36,24 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<InputField
 						name="name"
+						defaultValue={user.name}
 						label={t('Form.Fields.name.label')}
 						required={true}
 					/>
 					<InputField
-						name="nickName"
+						name="nickname"
+						defaultValue={user.nickname}
 						label={t('Form.Fields.nickName.label')}
 					/>
 					<CpfField
             name="cpf"
+						defaultValue={user.cpf}
 						label={t('Form.Fields.cpf.label')}
 						required={true}
 					/>
 					<SelectField
 						name="nationality"
+						defaultValue={user.nationality}
 						label={t('Form.Fields.nationality.label')}
 						options={getDropDownOptions(USER.NATIONALITY)}
 						required={true}
@@ -58,20 +62,24 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<EmailField
 						name="email"
+						defaultValue={user.email}
 						label={t('Form.Fields.email.label')}
 						required={true}
 					/>
 					<CellphoneField
 						name="cellphone"
+						defaultValue={user.cellphone}
 						label={t('Form.Fields.cellphone.label')}
 						required={true}
 					/>
 					<HomePhoneField
 						name="homephone"
+						defaultValue={user.homephone}
 						label={t('Form.Fields.homephone.label')}
 					/>
 					<DateField
 						name="birthday"
+						defaultValue={user.birthday}
 						label={t('Form.Fields.birthday.label')}
 						required={true}
 					/>
@@ -85,15 +93,18 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<InputField
 						name="profession"
+						defaultValue={user.profession}
 						label={t('Form.Fields.profession.label')}
 					/>
 					<SelectField
 						name="maritalStatus"
+						defaultValue={user.maritalStatus}
 						label={t('Form.Fields.maritalStatus.label')}
 						options={getDropDownOptions(USER.MARITAL_STATUS)}
 					/>
 					<SelectField
 						name="educationLevel"
+						defaultValue={user.educationLevel}
 						label={t('Form.Fields.educationLevel.label')}
 						options={getDropDownOptions(USER.EDUCATION_LEVEL)}
 					/>
@@ -107,11 +118,13 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<SelectField
 						name="race"
+						defaultValue={user.race}
 						label={t('Form.Fields.race.label')}
 						options={getDropDownOptions(USER.RACE)}
 					/>
 					<SelectField
 						name="gender"
+						defaultValue={user.gender}
 						label={t('Form.Fields.gender.label')}
 						options={getDropDownOptions(USER.GENDER)}
 					/>
@@ -126,20 +139,24 @@ export default function ProfileForm() {
 					<UserDisabilityFieldSet />
 					<InputField
 						name="contactName"
+						defaultValue={user.contactName}
 						label={t('Form.Fields.contactName.label')}
 					/>
 					<GenericPhoneField
 						name="contactPhone"
+						defaultValue={user.contactPhone}
 						label={t('Form.Fields.contactPhone.label')}
 					/>
 				</div>
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 					<TextAreaField
 						name="dietaryRestrictions"
+						defaultValue={user.dietaryRestrictions}
 						label={t('Form.Fields.dietaryRestrictions.label')}
 					/>
 					<TextAreaField
 						name="medicalConditions"
+						defaultValue={user.medicalConditions}
 						label={t('Form.Fields.medicalConditions.label')}
 					/>
 				</div>
@@ -152,15 +169,19 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<InputField
 						name="address"
+						defaultValue={user.address}
 						label={t('Form.Fields.address.label')}
 					/>
 					<InputField
 						name="neighborhood"
+						defaultValue={user.neighborhood}
 						label={t('Form.Fields.neighborhood.label')}
 					/>
-					<InputField
+					<SelectField
 						name="city"
+						defaultValue={user.city}
 						label={t('Form.Fields.city.label')}
+						options={getDropDownOptions(USER.CITIES)}
 					/>
 				</div>
 			</ProfileSection>
@@ -172,6 +193,7 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<SelectField
 						name="role"
+						defaultValue={user.role}
 						label={t('Form.Fields.role.label')}
 						disabled={!user.isAdmin}
 						options={getDropDownOptions(ROLE_OPTIONS)}
@@ -183,10 +205,12 @@ export default function ProfileForm() {
 					/>
 					<DateField
 						name="admissionDate"
+						defaultValue={user.admissionDate}
 						label={t('Form.Fields.admissionDate.label')}
 					/>
 					<SelectField
 						name="acceptsEmailNotification"
+						defaultValue={user.acceptsEmailNotification ? BOOLEAN.true.value : BOOLEAN.false.value}
 						label={t('Form.Fields.acceptsEmailNotification.label')}
 						options={getDropDownOptions(BOOLEAN)}
 					/>
