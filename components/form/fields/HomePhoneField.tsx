@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { REGEX } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
 import InputField from './InputField';
@@ -19,6 +19,10 @@ type HomePhoneFieldProps = {
 export default function HomePhoneField(props: HomePhoneFieldProps) {
 	const [error, setError] = useState<string | undefined>(props.error);
 	const t = useTranslations();
+
+	useEffect(() => {
+		setError(props.error);
+	}, [props.error]);
 
 	const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
 		const value = e.target.value;

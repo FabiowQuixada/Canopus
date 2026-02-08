@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { REGEX } from '@/lib/constants';
 import { getFormattedCellphone } from '@/lib/form-utils';
 import FieldWrapper from '../utils/FieldWrapper';
@@ -21,6 +21,10 @@ type CellphoneFieldProps = {
 export default function CellphoneField(props: CellphoneFieldProps) {
 	const t = useTranslations();
 	const [error, setError] = useState<string | undefined>(props.error);
+
+	useEffect(() => {
+		setError(props.error);
+	}, [props.error]);
 
 	const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
 		const value = e.target.value;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { REGEX } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
 import InputField from './InputField';
@@ -21,6 +21,10 @@ type GenericPhoneFieldProps = {
 export default function GenericPhoneField(props: GenericPhoneFieldProps) {
 	const [error, setError] = useState<string | undefined>(props.error);
 	const t = useTranslations();
+
+	useEffect(() => {
+		setError(props.error);
+	}, [props.error]);
 
 	const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
 		const value = e.target.value;

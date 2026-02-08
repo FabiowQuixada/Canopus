@@ -16,13 +16,17 @@ import { USER, BOOLEAN, getDropDownOptions } from '@/lib/constants';
 import ProfileSection from './ProfileSection';
 import UserDisabilityFieldSet from '../form/fields/UserDisabilityFieldSet';
 import { useUser } from '@/components/providers/UserProvider';
+import { updateProfile } from '@/actions/account-actions';
+import ErrorMessage from '@/components/form/alerts/ErrorMessage';
+import { getStringValue, getNumberValue } from '@/lib/form-utils';
 
 export default function ProfileForm() {
-	const [_state, formAction] = useActionState(async () => ({ ok: true }), { ok: true });
+	const [state, formAction] = useActionState(updateProfile, { ok: true });
 	const t = useTranslations();
 	const user = useUser();
 	const { SUPER_ADMIN, ...roleWithoutSuper } = USER.ROLE;
 	const ROLE_OPTIONS = user.isSuperAdmin ? USER.ROLE : roleWithoutSuper;
+	const fields = state.fields;
 
 	return (
 		<form 
@@ -36,52 +40,60 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<InputField
 						name="name"
-						defaultValue={user.name}
+						defaultValue={getStringValue(fields, 'name', user.name)}
 						label={t('Form.Fields.name.label')}
 						required={true}
+						error={fields?.name?.error}
 					/>
 					<InputField
 						name="nickname"
-						defaultValue={user.nickname}
+						defaultValue={getStringValue(fields, 'nickname', user.nickname)}
 						label={t('Form.Fields.nickName.label')}
-					/>
+						error={fields?.nickname?.error}
+						/>
 					<CpfField
             name="cpf"
-						defaultValue={user.cpf}
+						defaultValue={getStringValue(fields, 'cpf', user.cpf)}
 						label={t('Form.Fields.cpf.label')}
 						required={true}
+						error={fields?.cpf?.error}
 					/>
 					<SelectField
 						name="nationality"
-						defaultValue={user.nationality}
+						defaultValue={getNumberValue(fields, 'nationality', user.nationality)}
 						label={t('Form.Fields.nationality.label')}
 						options={getDropDownOptions(USER.NATIONALITY)}
 						required={true}
+						error={fields?.nationality?.error}
 					/>
 				</div>
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<EmailField
 						name="email"
-						defaultValue={user.email}
+						defaultValue={getStringValue(fields, 'email', user.email)}
 						label={t('Form.Fields.email.label')}
 						required={true}
+						error={fields?.email?.error}
 					/>
 					<CellphoneField
 						name="cellphone"
-						defaultValue={user.cellphone}
+						defaultValue={getStringValue(fields, 'cellphone', user.cellphone)}
 						label={t('Form.Fields.cellphone.label')}
 						required={true}
+						error={fields?.cellphone?.error}
 					/>
 					<HomePhoneField
 						name="homephone"
-						defaultValue={user.homephone}
+						defaultValue={getStringValue(fields, 'homephone', user.homephone)}
 						label={t('Form.Fields.homephone.label')}
+						error={fields?.homephone?.error}
 					/>
 					<DateField
 						name="birthday"
-						defaultValue={user.birthday}
+						defaultValue={getStringValue(fields, 'birthday', user.birthday)}
 						label={t('Form.Fields.birthday.label')}
 						required={true}
+						error={fields?.birthday?.error}
 					/>
 				</div>
 			</ProfileSection>
@@ -93,20 +105,16 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<InputField
 						name="profession"
-						defaultValue={user.profession}
+						defaultValue={getStringValue(fields, 'profession', user.profession)}
 						label={t('Form.Fields.profession.label')}
-					/>
-					<SelectField
-						name="maritalStatus"
-						defaultValue={user.maritalStatus}
-						label={t('Form.Fields.maritalStatus.label')}
-						options={getDropDownOptions(USER.MARITAL_STATUS)}
+						error={fields?.profession?.error}
 					/>
 					<SelectField
 						name="educationLevel"
-						defaultValue={user.educationLevel}
+						defaultValue={getNumberValue(fields, 'educationLevel', user.educationLevel)}
 						label={t('Form.Fields.educationLevel.label')}
 						options={getDropDownOptions(USER.EDUCATION_LEVEL)}
+						error={fields?.educationLevel?.error}
 					/>
 				</div>
 			</ProfileSection>
@@ -118,15 +126,24 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<SelectField
 						name="race"
-						defaultValue={user.race}
+						defaultValue={getNumberValue(fields, 'race', user.race)}
 						label={t('Form.Fields.race.label')}
 						options={getDropDownOptions(USER.RACE)}
+						error={fields?.race?.error}
 					/>
 					<SelectField
 						name="gender"
-						defaultValue={user.gender}
+						defaultValue={getNumberValue(fields, 'gender', user.gender)}
 						label={t('Form.Fields.gender.label')}
 						options={getDropDownOptions(USER.GENDER)}
+						error={fields?.gender?.error}
+					/>
+					<SelectField
+						name="maritalStatus"
+						defaultValue={getNumberValue(fields, 'maritalStatus', user.maritalStatus)}
+						label={t('Form.Fields.maritalStatus.label')}
+						options={getDropDownOptions(USER.MARITAL_STATUS)}
+						error={fields?.maritalStatus?.error}
 					/>
 				</div>
 			</ProfileSection>
@@ -136,28 +153,41 @@ export default function ProfileForm() {
 			{/* Health and Safety */}
 			<ProfileSection title={t('Form.Profile.Sections.healthAndSafety')}>
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-					<UserDisabilityFieldSet />
+					<UserDisabilityFieldSet
+						values={{
+							isPersonWithDisability: fields?.isPersonWithDisability?.value,
+							disabilityType: fields?.disabilityType?.value,
+						}}
+						errors={{
+							isPersonWithDisability: fields?.isPersonWithDisability?.error,
+							disabilityType: fields?.disabilityType?.error,
+						}}
+					/>
 					<InputField
 						name="contactName"
-						defaultValue={user.contactName}
+						defaultValue={getStringValue(fields, 'contactName', user.contactName)}
 						label={t('Form.Fields.contactName.label')}
+						error={fields?.contactName?.error}
 					/>
 					<GenericPhoneField
 						name="contactPhone"
-						defaultValue={user.contactPhone}
+						defaultValue={getStringValue(fields, 'contactPhone', user.contactPhone)}
 						label={t('Form.Fields.contactPhone.label')}
+						error={fields?.contactPhone?.error}
 					/>
 				</div>
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 					<TextAreaField
 						name="dietaryRestrictions"
-						defaultValue={user.dietaryRestrictions}
+						defaultValue={getStringValue(fields, 'dietaryRestrictions', user.dietaryRestrictions)}
 						label={t('Form.Fields.dietaryRestrictions.label')}
+						error={fields?.dietaryRestrictions?.error}
 					/>
 					<TextAreaField
 						name="medicalConditions"
-						defaultValue={user.medicalConditions}
+						defaultValue={getStringValue(fields, 'medicalConditions', user.medicalConditions)}
 						label={t('Form.Fields.medicalConditions.label')}
+						error={fields?.medicalConditions?.error}
 					/>
 				</div>
 			</ProfileSection>
@@ -169,19 +199,22 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<InputField
 						name="address"
-						defaultValue={user.address}
+						defaultValue={getStringValue(fields, 'address', user.address)}
 						label={t('Form.Fields.address.label')}
+						error={fields?.address?.error}
 					/>
 					<InputField
 						name="neighborhood"
-						defaultValue={user.neighborhood}
+						defaultValue={getStringValue(fields, 'neighborhood', user.neighborhood)}
 						label={t('Form.Fields.neighborhood.label')}
+						error={fields?.neighborhood?.error}
 					/>
 					<SelectField
 						name="city"
-						defaultValue={user.city}
+						defaultValue={getNumberValue(fields, 'city', user.city)}
 						label={t('Form.Fields.city.label')}
 						options={getDropDownOptions(USER.CITIES)}
+						error={fields?.city?.error}
 					/>
 				</div>
 			</ProfileSection>
@@ -193,29 +226,39 @@ export default function ProfileForm() {
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<SelectField
 						name="role"
-						defaultValue={user.role}
+						defaultValue={getNumberValue(fields, 'role', user.role)}
 						label={t('Form.Fields.role.label')}
 						disabled={!user.isAdmin}
 						options={getDropDownOptions(ROLE_OPTIONS)}
+						error={fields?.role?.error}
 					/>
 					<InputField
 						name="department"
+						defaultValue={getStringValue(fields, 'department', '')}
 						disabled={!user.isAdmin}
 						label={t('Form.Fields.department.label')}
+						error={fields?.department?.error}
 					/>
 					<DateField
 						name="admissionDate"
-						defaultValue={user.admissionDate}
+						disabled={!user.isAdmin}
+						defaultValue={getStringValue(fields, 'admissionDate', user.admissionDate)}
 						label={t('Form.Fields.admissionDate.label')}
+						error={fields?.admissionDate?.error}
 					/>
 					<SelectField
 						name="acceptsEmailNotification"
-						defaultValue={user.acceptsEmailNotification ? BOOLEAN.true.value : BOOLEAN.false.value}
+						defaultValue={getNumberValue(fields, 'acceptsEmailNotification',
+							user.acceptsEmailNotification ? BOOLEAN.true.value : BOOLEAN.false.value
+						)}
 						label={t('Form.Fields.acceptsEmailNotification.label')}
 						options={getDropDownOptions(BOOLEAN)}
+						error={fields?.acceptsEmailNotification?.error}
 					/>
 				</div>
 			</ProfileSection>
+
+			<ErrorMessage {...state} />
 
 			<SubmitButton
 				label={t('Form.Buttons.save')}

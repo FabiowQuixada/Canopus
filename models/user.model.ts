@@ -1,6 +1,7 @@
 import { Table, Column, Model, DataType, BeforeCreate, BeforeUpdate, Default, Unique, AllowNull, Length, Is } from 'sequelize-typescript';
 import * as bcrypt from 'bcrypt';
 import { REGEX, USER } from '../lib/constants';
+import { isDate } from 'validator';
 
 // TODO Study this file
 // TODO Translate this file
@@ -268,7 +269,7 @@ export class User extends Model {
       cpf: this.cpf,
       cellphone: this.cellphone,
       homephone: this.homephone,
-      birthday: this.birthday ? this.birthday.toISOString().slice(0, 10) : '',
+      birthday: isDate(this.birthday) ? this.birthday.toISOString().slice(0, 10) : '',
       maritalStatus: this.maritalStatus,
       educationLevel: this.educationLevel,
       race: this.race,
@@ -282,7 +283,7 @@ export class User extends Model {
       address: this.address,
       neighborhood: this.neighborhood,
       city: this.city,
-      admissionDate: this.admissionDate ? this.admissionDate.toISOString().slice(0, 10) : '',
+      admissionDate: this.admissionDate && isDate(this.admissionDate) ? this.admissionDate.toISOString().slice(0, 10) : '',
       acceptsEmailNotification: this.acceptsEmailNotification,
       acceptsWhatsappNotification: this.acceptsWhatsappNotification,
       isEnabled: this.isEnabled,

@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import FieldWrapper from '../utils/FieldWrapper';
 import InputField from './InputField';
 import { convertToDisplayFormat, convertToISOFormat, formatDate, isValidDate } from '@/lib/date-utils';
@@ -30,6 +30,11 @@ const getCaretPosition = (formatted: string, digitIndex: number): number => {
 	}
 	
 	return formatted.length;
+};
+
+const getInitialDisplayValue = (value?: string): string => {
+	if (!value) return '';
+	return value.includes('/') ? value : convertToDisplayFormat(value);
 };
 
 export default function DateField(props: DateFieldProps) {

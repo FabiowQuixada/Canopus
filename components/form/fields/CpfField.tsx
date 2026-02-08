@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { validate as validadeCpf } from 'gerador-validador-cpf';
 import { useTranslations } from 'next-intl';
 import InputField from './InputField';
@@ -20,6 +20,10 @@ type CpfFieldProps = {
 export default function CpfField(props: CpfFieldProps) {
 	const [error, setError] = useState<string | undefined>(props.error);
 	const t = useTranslations();
+
+	useEffect(() => {
+		setError(props.error);
+	}, [props.error]);
 
 	const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
 		const value = e.target.value.replace(/\D/g, '');
