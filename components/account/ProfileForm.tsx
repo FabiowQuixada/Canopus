@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import SubmitButton from '@/components/form/buttons/SubmitButton';
 import InputField from '@/components/form/fields/InputField';
@@ -26,10 +26,30 @@ export default function ProfileForm() {
 	const user = useUser();
 	const { SUPER_ADMIN, ...roleWithoutSuper } = USER.ROLE;
 	const ROLE_OPTIONS = user.isSuperAdmin ? USER.ROLE : roleWithoutSuper;
+	const formRef = useRef<HTMLFormElement | null>(null);
 	const fields = state.fields;
+
+	useEffect(() => {
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's') {
+				return;
+			}
+
+			event.preventDefault();
+			if (formRef.current?.requestSubmit) {
+				formRef.current.requestSubmit();
+			} else {
+				formRef.current?.submit();
+			}
+		};
+
+		window.addEventListener('keydown', handleKeyDown);
+		return () => window.removeEventListener('keydown', handleKeyDown);
+	}, []);
 
 	return (
 		<form 
+			ref={formRef}
       className="mt-6 space-y-8"
       action={formAction}
       role="form"
