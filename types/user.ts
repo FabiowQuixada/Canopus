@@ -12,6 +12,7 @@ export interface User {
 	isEnabled: boolean;
 
 	// Methods
+	isAdmin(): boolean;
 	isCoordinator(): boolean;
 	getInitials(): string;
 };

@@ -6,6 +6,7 @@ import { getFormData } from '@/lib/form-utils';
 import { getAuthenticatedUser } from '@/lib/session';
 import { toDate } from '@/lib/date-utils';
 import { getTranslations } from 'next-intl/server';
+import type { User as UserModel } from '@/models/user.model';
 
 const PROFILE_FORM_FIELDS = {
 	string: [
@@ -43,7 +44,7 @@ export async function updateProfile(_state: Response, formData: FormData): Promi
 		}
 
 		const User = await getModel('User');
-		const user = await User.findByPk(authUserId);
+		const user = (await User.findByPk(authUserId)) as UserModel | null;
 		if (!user) {
 			return { ok: false, error: t('Messages.userNotFound') };
 		}
@@ -68,6 +69,12 @@ export async function updateProfile(_state: Response, formData: FormData): Promi
 			} else {
 				updates[field] = null;
 			}
+		}
+
+		if (!user.isAdmin()) {
+			delete updates.role;
+			delete updates.departmentId;
+			delete updates.admissionDate;
 		}
 
 		await user.update(updates, { validate: true });
