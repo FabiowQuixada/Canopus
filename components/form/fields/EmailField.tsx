@@ -13,7 +13,7 @@ export default function EmailField({
 	name = 'email',
 	defaultValue,
 	error,
-	label = 'Email',
+	label,
 	id,
 	required = false,
 }: FieldProps) {

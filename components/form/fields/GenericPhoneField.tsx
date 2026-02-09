@@ -68,7 +68,7 @@ export default function GenericPhoneField(props: GenericPhoneFieldProps) {
 			<InputField
 				{...props}
 				type="tel"
-				placeholder={t('Form.Fields.cellphone.placeholder')}
+				placeholder={t('Form.Placeholders.cellphone')}
 				error={error}
 				onChange={handleChange}
 				onBlur={handleBlur}

@@ -56,7 +56,7 @@ export default function CpfField(props: CpfFieldProps) {
 		<FieldWrapper>
 			<InputField
 				{...props}
-				placeholder={t('Form.Fields.cpf.placeholder')}
+				placeholder={t('Form.Placeholders.cpf')}
 				error={error}
 				onChange={handleChange}
 				onBlur={handleBlur}

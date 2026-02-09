@@ -12,7 +12,7 @@ export default function PasswordField({
 	name = 'password',
 	defaultValue,
 	error,
-	label = 'Password',
+	label,
 	required = false,
 }: PasswordFieldProps) {
 	return (

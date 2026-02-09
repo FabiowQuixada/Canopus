@@ -13,7 +13,7 @@ describe('GenericPhoneField Component', () => {
 	it('applies placeholder', () => {
 		render(<GenericPhoneField name="phone" />);
 		const input = screen.getByRole('textbox') as HTMLInputElement;
-		expect(input.placeholder).toBe('Form.Fields.cellphone.placeholder');
+		expect(input.placeholder).toBe('Form.Placeholders.cellphone');
 	});
 
 	it('formats as (XX) XXXX-XXXX for 10 digits (home phone)', async () => {

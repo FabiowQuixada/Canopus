@@ -47,14 +47,14 @@ export default function UserDisabilityFieldSet({ errors, values }: UserDisabilit
 			<SelectField
 				name="isPersonWithDisability"
 				defaultValue={isInitiallyDisabled ? BOOLEAN.true.value : BOOLEAN.false.value}
-				label={t('Form.Fields.isPersonWithDisability.label')}
+				label={t('Model.User.Attributes.isPersonWithDisability.label')}
 				options={getDropDownOptions(BOOLEAN)}
 				error={errors?.isPersonWithDisability}
 				onChange={handleDisabilitySelection}
 			/>
 			<SelectField
 				name="disabilityType"
-				label={t('Form.Fields.disabilityType.label')}
+				label={t('Model.User.Attributes.disabilityType.label')}
 				options={getDropDownOptions(USER.DISABILITY_TYPE)}
 				defaultValue={disabilityType}
 				error={errors?.disabilityType}

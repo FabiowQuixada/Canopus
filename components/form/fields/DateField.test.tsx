@@ -18,13 +18,13 @@ describe('DateField Component', () => {
 	it('renders label and placeholder', () => {
 		renderWithIntl(<DateField name="birth" label="Data de nascimento" />);
 		expect(screen.getByText('Data de nascimento')).toBeInTheDocument();
-		expect(screen.getByPlaceholderText('dd/mm/aaaa')).toBeInTheDocument();
+		expect(screen.getByPlaceholderText('Form.Placeholders.date')).toBeInTheDocument();
 	});
 
 	it('formats user input to dd/MM/yyyy as they type', async () => {
 		const user = userEvent.setup();
 		renderWithIntl(<DateField name="birth" label="Data" />);
-		const input = screen.getByPlaceholderText('dd/mm/aaaa');
+		const input = screen.getByPlaceholderText('Form.Placeholders.date');
 
 		await user.type(input, '23012026');
 		expect(input).toHaveValue('23/01/2026');
@@ -34,7 +34,7 @@ describe('DateField Component', () => {
 		renderWithIntl(
 			<DateField name="birth" label="Data" defaultValue="2024-02-01" />
 		);
-		const input = screen.getByPlaceholderText('dd/mm/aaaa') as HTMLInputElement;
+		const input = screen.getByPlaceholderText('Form.Placeholders.date') as HTMLInputElement;
 		expect(input.value).toBe('01/02/2024');
 	});
 });

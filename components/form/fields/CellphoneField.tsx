@@ -62,7 +62,7 @@ export default function CellphoneField(props: CellphoneFieldProps) {
 			<InputField
 				{...props}
 				type="tel"
-				placeholder={t('Form.Fields.cellphone.placeholder')}
+				placeholder={t('Form.Placeholders.cellphone')}
 				error={error}
 				onChange={handleChange}
 				onBlur={handleBlur}

@@ -2,9 +2,11 @@ import { Table, Column, Model, DataType, BeforeCreate, BeforeUpdate, Default, Un
 import * as bcrypt from 'bcrypt';
 import { REGEX, USER } from '../lib/constants';
 import { isDate } from 'validator';
+import { getTranslations } from 'next-intl/server';
 
 // TODO Study this file
-// TODO Translate this file
+
+const t = await getTranslations('Model');
 
 // Types
 interface StatusInfo {
@@ -26,10 +28,10 @@ export class User extends Model {
 	declare id: number;
 
   @AllowNull(false)
-  @Length({ min: 10, max: 200, msg: 'Name must be between 10 and 200 characters' })
+  @Length({ min: 10, max: 200, msg: t('Common.fieldLengthRange', { min: 10, max: 200 }) })
   @Is('onlyLetters', (value: string) => {
   	if (!REGEX.LETTERS_ONLY.test(value)) {
-  		throw new Error('Apenas letras são permitidas');
+  		throw new Error(t('Common.onlyLetters'));
   	}
   })
   @Column(DataType.STRING)
@@ -38,10 +40,10 @@ export class User extends Model {
   @Length({ max: 50 })
   @Is('validNickname', (value: string) => {
   	if (value && !REGEX.LETTERS_ONLY.test(value)) {
-  		throw new Error('Apenas letras são permitidas');
+  		throw new Error(t('Common.onlyLetters'));
   	}
   	if (value && !REGEX.TWO_WORDS.test(value)) {
-  		throw new Error('Apelido deve ter pelo menos dois nomes');
+  		throw new Error(t('User.Attributes.nickname.Validations.invalidNickname'));
   	}
   })
   @Column(DataType.STRING)
@@ -51,7 +53,7 @@ export class User extends Model {
   @Unique
   @Is('email', (value: string) => {
   	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-  		throw new Error('Formato de e-mail inválido');
+  		throw new Error(t('Common.invalidEmail'));
   	}
   })
   @Column(DataType.STRING)
@@ -176,13 +178,13 @@ export class User extends Model {
 
   	// TODO extract to somewhere else
   	if (!this.isEnabled) {
-  		description = 'Desabilitado';
+  		description = t('User.Attributes.status.Values.leftOrg');
   		icon = `<div title="${description}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-danger bi bi-person-fill-x ms-3 me-1" viewBox="0 0 16 16"><path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"></path><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m-.646-4.854.646.647.646-.647a.5.5 0 0 1 .708.708l-.647.646.647.646a.5.5 0 0 1-.708.708l-.646-.647-.646.647a.5.5 0 0 1-.708-.708l.647-.646-.647-.646a.5.5 0 0 1 .708-.708"></path></svg></div>`;
   	} else if (this.isActive) {
-  		description = 'Ativo';
+  		description = t('User.Attributes.status.Values.active');
   		icon = `<div title="${description}"><svg class="text-success bi bi-person-fill-check ms-3 me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0"></path><path d="M2 13c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"></path></svg></div>`;
   	} else {
-  		description = 'Inativo';
+  		description = t('User.Attributes.status.Values.inactive');
   		icon = `<div title="${description}"><svg class="text-inactive bi bi-person-fill-x ms-3 me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"></path><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m-.646-4.854.646.647.646-.647a.5.5 0 0 1 .708.708l-.647.646.647.646a.5.5 0 0 1-.708.708l-.646-.647-.646.647a.5.5 0 0 1-.708-.708l.647-.646-.647-.646a.5.5 0 0 1 .708-.708"></path></svg></div>`;
   	}
 
@@ -200,7 +202,7 @@ export class User extends Model {
   static async hashPassword(instance: User) {
   	if (instance.changed('password') && instance.password && !instance.password.startsWith('$2b$')) {
   		if (!REGEX.PASSWORD.test(instance.password)) {
-  			throw new Error('Senha deve conter maiúsculas, minúsculas, número e caractere especial');
+  			throw new Error(t('User.Attributes.password.Validations.invalid'));
   		}
   		instance.password = await bcrypt.hash(instance.password, 10);
   	}

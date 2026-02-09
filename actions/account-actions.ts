@@ -5,8 +5,7 @@ import { getModel } from '@/lib/database';
 import { getFormData } from '@/lib/form-utils';
 import { getAuthenticatedUser } from '@/lib/session';
 import { toDate } from '@/lib/date-utils';
-
-// TODO Translate this file
+import { getTranslations } from 'next-intl/server';
 
 const PROFILE_FORM_FIELDS = {
 	string: [
@@ -29,6 +28,7 @@ const PROFILE_FORM_FIELDS = {
 };
 
 export async function updateProfile(_state: Response, formData: FormData): Promise<Response> {
+	const t = await getTranslations('Form');
 	const flatFields = Object
 		.values(PROFILE_FORM_FIELDS)
 		.flat() as string[];
@@ -39,13 +39,13 @@ export async function updateProfile(_state: Response, formData: FormData): Promi
 
     // TODO: Admins should be allowed to edit other users's data
 		if (!authUserId) {
-			return { ok: false, error: 'Unauthorized' };
+			return { ok: false, error: t('Messages.Unauthorized') };
 		}
 
 		const User = await getModel('User');
 		const user = await User.findByPk(authUserId);
 		if (!user) {
-			return { ok: false, error: 'User not found' };
+			return { ok: false, error: t('Messages.userNotFound') };
 		}
 
 		const updates: Record<string, unknown> = {};
@@ -75,7 +75,7 @@ export async function updateProfile(_state: Response, formData: FormData): Promi
 
 		return { 
 			ok: true,
-			message: 'Data successfully saved',
+			message: t('Messages.success'),
 			fields: form.fields
 		};
 	} catch (error) {
@@ -84,7 +84,7 @@ export async function updateProfile(_state: Response, formData: FormData): Promi
 		if (form.hasErrors) {
 			return { 
         ok: false, 
-        error: 'Please fix the highlighted fields', 
+        error: t('Messages.fieldError'), 
         fields: form.fields
       };
 		}
@@ -93,7 +93,7 @@ export async function updateProfile(_state: Response, formData: FormData): Promi
 
 		return { 
       ok: false, 
-      error: 'An error occurred while saving the profile',
+      error: t('Messages.unknownError'),
       fields: form.fields
     };
 	}

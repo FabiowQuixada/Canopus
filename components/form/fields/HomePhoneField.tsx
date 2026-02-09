@@ -43,7 +43,7 @@ export default function HomePhoneField(props: HomePhoneFieldProps) {
 			<InputField
 				{...props}
 				type="tel"
-				placeholder={t('Form.Fields.homephone.placeholder')}
+				placeholder={t('Form.Placeholders.homephone')}
 				error={error}
 				onChange={handleChange}
 				onBlur={handleBlur}

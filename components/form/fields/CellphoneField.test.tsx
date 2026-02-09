@@ -13,7 +13,7 @@ describe('CellphoneField Component', () => {
 	it('applies placeholder', () => {
 		render(<CellphoneField name="cellphone" />);
 		const input = screen.getByRole('textbox') as HTMLInputElement;
-		expect(input.placeholder).toBe('Form.Fields.cellphone.placeholder');
+		expect(input.placeholder).toBe('Form.Placeholders.cellphone');
 	});
 
 	it('formats as the user types to (XX) 9 XXXX-XXXX', async () => {

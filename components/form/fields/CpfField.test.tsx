@@ -12,7 +12,7 @@ describe('CpfField Component', () => {
 	it('renders with placeholder', () => {
 		render(<CpfField name="cpf" />);
 		const input = screen.getByRole('textbox') as HTMLInputElement;
-		expect(input.placeholder).toBe('Form.Fields.cpf.placeholder');
+		expect(input.placeholder).toBe('Form.Placeholders.cpf');
 	});
 
 	it('formats CPF as user types - partial input', async () => {

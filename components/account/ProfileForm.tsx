@@ -66,27 +66,27 @@ export default function ProfileForm() {
 					<InputField
 						name="name"
 						defaultValue={getStringValue(fields, 'name', user.name)}
-						label={t('Form.Fields.name.label')}
+						label={t('Model.User.Attributes.name.label')}
 						required={true}
 						error={fields?.name?.error}
 					/>
 					<InputField
 						name="nickname"
 						defaultValue={getStringValue(fields, 'nickname', user.nickname)}
-						label={t('Form.Fields.nickName.label')}
+						label={t('Model.User.Attributes.nickName.label')}
 						error={fields?.nickname?.error}
 						/>
 					<CpfField
             name="cpf"
 						defaultValue={getStringValue(fields, 'cpf', user.cpf)}
-						label={t('Form.Fields.cpf.label')}
+						label={t('Model.User.Attributes.cpf.label')}
 						required={true}
 						error={fields?.cpf?.error}
 					/>
 					<SelectField
 						name="nationality"
 						defaultValue={getNumberValue(fields, 'nationality', user.nationality)}
-						label={t('Form.Fields.nationality.label')}
+						label={t('Model.User.Attributes.nationality.label')}
 						options={getDropDownOptions(USER.NATIONALITY)}
 						required={true}
 						error={fields?.nationality?.error}
@@ -96,27 +96,27 @@ export default function ProfileForm() {
 					<EmailField
 						name="email"
 						defaultValue={getStringValue(fields, 'email', user.email)}
-						label={t('Form.Fields.email.label')}
+						label={t('Model.User.Attributes.email.label')}
 						required={true}
 						error={fields?.email?.error}
 					/>
 					<CellphoneField
 						name="cellphone"
 						defaultValue={getStringValue(fields, 'cellphone', user.cellphone)}
-						label={t('Form.Fields.cellphone.label')}
+						label={t('Model.User.Attributes.cellphone.label')}
 						required={true}
 						error={fields?.cellphone?.error}
 					/>
 					<HomePhoneField
 						name="homephone"
 						defaultValue={getStringValue(fields, 'homephone', user.homephone)}
-						label={t('Form.Fields.homephone.label')}
+						label={t('Model.User.Attributes.homephone.label')}
 						error={fields?.homephone?.error}
 					/>
 					<DateField
 						name="birthday"
 						defaultValue={getStringValue(fields, 'birthday', user.birthday)}
-						label={t('Form.Fields.birthday.label')}
+						label={t('Model.User.Attributes.birthday.label')}
 						required={true}
 						error={fields?.birthday?.error}
 					/>
@@ -131,13 +131,13 @@ export default function ProfileForm() {
 					<InputField
 						name="profession"
 						defaultValue={getStringValue(fields, 'profession', user.profession)}
-						label={t('Form.Fields.profession.label')}
+						label={t('Model.User.Attributes.profession.label')}
 						error={fields?.profession?.error}
 					/>
 					<SelectField
 						name="educationLevel"
 						defaultValue={getNumberValue(fields, 'educationLevel', user.educationLevel)}
-						label={t('Form.Fields.educationLevel.label')}
+						label={t('Model.User.Attributes.educationLevel.label')}
 						options={getDropDownOptions(USER.EDUCATION_LEVEL)}
 						error={fields?.educationLevel?.error}
 					/>
@@ -152,21 +152,21 @@ export default function ProfileForm() {
 					<SelectField
 						name="race"
 						defaultValue={getNumberValue(fields, 'race', user.race)}
-						label={t('Form.Fields.race.label')}
+						label={t('Model.User.Attributes.race.label')}
 						options={getDropDownOptions(USER.RACE)}
 						error={fields?.race?.error}
 					/>
 					<SelectField
 						name="gender"
 						defaultValue={getNumberValue(fields, 'gender', user.gender)}
-						label={t('Form.Fields.gender.label')}
+						label={t('Model.User.Attributes.gender.label')}
 						options={getDropDownOptions(USER.GENDER)}
 						error={fields?.gender?.error}
 					/>
 					<SelectField
 						name="maritalStatus"
 						defaultValue={getNumberValue(fields, 'maritalStatus', user.maritalStatus)}
-						label={t('Form.Fields.maritalStatus.label')}
+						label={t('Model.User.Attributes.maritalStatus.label')}
 						options={getDropDownOptions(USER.MARITAL_STATUS)}
 						error={fields?.maritalStatus?.error}
 					/>
@@ -191,13 +191,13 @@ export default function ProfileForm() {
 					<InputField
 						name="contactName"
 						defaultValue={getStringValue(fields, 'contactName', user.contactName)}
-						label={t('Form.Fields.contactName.label')}
+						label={t('Model.User.Attributes.contactName.label')}
 						error={fields?.contactName?.error}
 					/>
 					<GenericPhoneField
 						name="contactPhone"
 						defaultValue={getStringValue(fields, 'contactPhone', user.contactPhone)}
-						label={t('Form.Fields.contactPhone.label')}
+						label={t('Model.User.Attributes.contactPhone.label')}
 						error={fields?.contactPhone?.error}
 					/>
 				</div>
@@ -205,13 +205,13 @@ export default function ProfileForm() {
 					<TextAreaField
 						name="dietaryRestrictions"
 						defaultValue={getStringValue(fields, 'dietaryRestrictions', user.dietaryRestrictions)}
-						label={t('Form.Fields.dietaryRestrictions.label')}
+						label={t('Model.User.Attributes.dietaryRestrictions.label')}
 						error={fields?.dietaryRestrictions?.error}
 					/>
 					<TextAreaField
 						name="medicalConditions"
 						defaultValue={getStringValue(fields, 'medicalConditions', user.medicalConditions)}
-						label={t('Form.Fields.medicalConditions.label')}
+						label={t('Model.User.Attributes.medicalConditions.label')}
 						error={fields?.medicalConditions?.error}
 					/>
 				</div>
@@ -225,19 +225,19 @@ export default function ProfileForm() {
 					<InputField
 						name="address"
 						defaultValue={getStringValue(fields, 'address', user.address)}
-						label={t('Form.Fields.address.label')}
+						label={t('Model.User.Attributes.address.label')}
 						error={fields?.address?.error}
 					/>
 					<InputField
 						name="neighborhood"
 						defaultValue={getStringValue(fields, 'neighborhood', user.neighborhood)}
-						label={t('Form.Fields.neighborhood.label')}
+						label={t('Model.User.Attributes.neighborhood.label')}
 						error={fields?.neighborhood?.error}
 					/>
 					<SelectField
 						name="city"
 						defaultValue={getNumberValue(fields, 'city', user.city)}
-						label={t('Form.Fields.city.label')}
+						label={t('Model.User.Attributes.city.label')}
 						options={getDropDownOptions(USER.CITIES)}
 						error={fields?.city?.error}
 					/>
@@ -252,7 +252,7 @@ export default function ProfileForm() {
 					<SelectField
 						name="role"
 						defaultValue={getNumberValue(fields, 'role', user.role)}
-						label={t('Form.Fields.role.label')}
+						label={t('Model.User.Attributes.role.label')}
 						disabled={!user.isAdmin}
 						options={getDropDownOptions(ROLE_OPTIONS)}
 						error={fields?.role?.error}
@@ -261,14 +261,14 @@ export default function ProfileForm() {
 						name="department"
 						defaultValue={getStringValue(fields, 'department', '')}
 						disabled={!user.isAdmin}
-						label={t('Form.Fields.department.label')}
+						label={t('Model.User.Attributes.department.label')}
 						error={fields?.department?.error}
 					/>
 					<DateField
 						name="admissionDate"
 						disabled={!user.isAdmin}
 						defaultValue={getStringValue(fields, 'admissionDate', user.admissionDate)}
-						label={t('Form.Fields.admissionDate.label')}
+						label={t('Model.User.Attributes.admissionDate.label')}
 						error={fields?.admissionDate?.error}
 					/>
 					<SelectField
@@ -276,7 +276,7 @@ export default function ProfileForm() {
 						defaultValue={getNumberValue(fields, 'acceptsEmailNotification',
 							user.acceptsEmailNotification ? BOOLEAN.true.value : BOOLEAN.false.value
 						)}
-						label={t('Form.Fields.acceptsEmailNotification.label')}
+						label={t('Model.User.Attributes.acceptsEmailNotification.label')}
 						options={getDropDownOptions(BOOLEAN)}
 						error={fields?.acceptsEmailNotification?.error}
 					/>

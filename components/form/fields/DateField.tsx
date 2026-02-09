@@ -91,7 +91,7 @@ export default function DateField(props: DateFieldProps) {
 			<InputField
 				{...props}
 				value={displayValue}
-				placeholder="dd/mm/aaaa"
+				placeholder={t('Form.Placeholders.date')}
 				error={error}
 				onChange={handleChange}
 			/>
