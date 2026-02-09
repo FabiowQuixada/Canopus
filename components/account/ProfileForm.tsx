@@ -18,6 +18,7 @@ import UserDisabilityFieldSet from '../form/fields/UserDisabilityFieldSet';
 import { useUser } from '@/components/providers/UserProvider';
 import { updateProfile } from '@/actions/account-actions';
 import ErrorMessage from '@/components/form/alerts/ErrorMessage';
+import SuccessMessage from '@/components/form/alerts/SuccessMessage';
 import { getStringValue, getNumberValue } from '@/lib/form-utils';
 
 export default function ProfileForm() {
@@ -55,6 +56,10 @@ export default function ProfileForm() {
       role="form"
       noValidate
     >
+			{/* TODO Merge these components */}
+			<SuccessMessage formState={state} />
+			<ErrorMessage {...state} />
+
 			{/* Basic Information */}
 			<ProfileSection title={t('Form.Profile.Sections.basicInfo')}>
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -277,8 +282,6 @@ export default function ProfileForm() {
 					/>
 				</div>
 			</ProfileSection>
-
-			<ErrorMessage {...state} />
 
 			<SubmitButton
 				label={t('Form.Buttons.save')}

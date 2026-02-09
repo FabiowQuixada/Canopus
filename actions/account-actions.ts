@@ -75,6 +75,7 @@ export async function updateProfile(_state: Response, formData: FormData): Promi
 
 		return { 
 			ok: true,
+			message: 'Data successfully saved',
 			fields: form.fields
 		};
 	} catch (error) {
