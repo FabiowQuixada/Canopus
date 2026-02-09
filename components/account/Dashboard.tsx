@@ -17,7 +17,7 @@ export default function AccountDashboard() {
 					<Card
 						title={t('AccountDashboard.Card.1.title')}
 						description={t('AccountDashboard.Card.1.description')}
-						href="/edit-profile"/>
+						href="/account/profile"/>
 
 					<Card
 						title={t('AccountDashboard.Card.2.title')}
