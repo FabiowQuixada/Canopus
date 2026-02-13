@@ -1,4 +1,20 @@
 import { FieldState } from '@/components/form/types';
+import type { BaseDTO } from '@/types/base-dto';
+
+export type FieldDescriptor<T> = {
+	value: T | undefined;
+	required?: boolean;
+	type: string;
+};
+
+export type FieldBaseProps = {
+	id?: string;
+	attr: string;
+	disabled?: boolean;
+	required?: boolean;
+	onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+	onBlur?: (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+};
 
 const getFormValues = (formData: FormData, keys: string[]): Record<string, string> => {
 	const result: Record<string, string> = {};
@@ -97,3 +113,29 @@ export const getNumberValue = (fields: FieldState | undefined, key: string, fall
 
 	return Number.isNaN(parsed) ? fallback : parsed;
 };
+
+export const getModelFieldsProps = (
+	model: BaseDTO,
+	props: FieldBaseProps,
+	formData: FieldState | undefined,
+	t: (key: string) => string
+) => {
+	const field = model?.[props.attr];
+	const descriptor = typeof field === 'object' && field !== null && 'value' in field
+		? (field as FieldDescriptor<unknown>)
+		: undefined;
+	const rawValue = descriptor?.value;
+	const defaultValue = rawValue == null ? '' : String(rawValue);
+
+	const commonAttributes = {
+		name: props.attr,
+		id: props.id || `${model?.__model__.toLocaleLowerCase()}_${String(props.attr).toLocaleLowerCase()}`,
+		defaultValue,
+		disabled :props.disabled || false,
+		required: Boolean(descriptor?.required) || false,
+		label: t(`Model.${model?.__model__}.Attributes.${props.attr}.label`),
+    error: formData?.[String(props.attr)]?.error
+	};
+
+	return { ...commonAttributes, ...props };
+}

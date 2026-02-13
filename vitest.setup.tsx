@@ -2,6 +2,15 @@ import '@testing-library/jest-dom';
 import { afterEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
+vi.mock('use-intl', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('use-intl')>();
+
+	return {
+		...actual,
+		useTranslations: () => (key: string) => key,
+	};
+});
+
 vi.mock('next-intl', () => {
 	const React = require('react');
 	return {
@@ -13,6 +22,7 @@ vi.mock('next-intl', () => {
 vi.mock('next-intl/server', () => ({
 	getMessages: vi.fn(() => Promise.resolve({})),
 	getRequestConfig: vi.fn(),
+	getTranslations: vi.fn(async () => (key: string) => key),
 }));
 
 vi.mock('next/link', () => ({
