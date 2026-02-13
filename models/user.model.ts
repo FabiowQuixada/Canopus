@@ -48,7 +48,14 @@ export class User extends Model {
   		throw new Error(t('Common.onlyLetters'));
   	}
   })
-  @Column(DataType.STRING)
+  @Column({
+    type: DataType.STRING,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare name: string;
 
   @Length({ max: 50 })
@@ -70,11 +77,25 @@ export class User extends Model {
   		throw new Error(t('Common.invalidEmail'));
   	}
   })
-  @Column(DataType.STRING)
+  @Column({
+    type:DataType.STRING,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare email: string;
 
   @AllowNull(false)
-  @Column(DataType.STRING)
+  @Column({
+    type: DataType.STRING,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare password: string;
 
   @Default(true)
@@ -83,7 +104,14 @@ export class User extends Model {
 
   @AllowNull(false)
   @Unique
-  @Column(DataType.STRING)
+  @Column({
+    type: DataType.STRING,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare cpf: string;
 
   @Column(DataType.STRING)
@@ -93,49 +121,119 @@ export class User extends Model {
   declare resetPasswordTokenExpDate?: Date;
 
   @AllowNull(false)
-  @Column(DataType.STRING)
+  @Column({
+    type: DataType.STRING,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare cellphone: string;
 
   @Column(DataType.STRING)
   declare homephone?: string;
 
   @AllowNull(false)
-  @Column(DataType.DATE)
+  @Column({
+    type: DataType.DATE,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare birthday: Date;
 
   @AllowNull(false)
-  @Column(DataType.INTEGER)
+  @Column({
+    type: DataType.INTEGER,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare nationality: number;
 
   @AllowNull(false)
-  @Column(DataType.INTEGER)
+  @Column({
+    type:DataType.INTEGER,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare maritalStatus: number;
 
   @AllowNull(false)
-  @Column(DataType.INTEGER)
+  @Column({
+    type: DataType.INTEGER,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare role: number;
 
   @AllowNull(false)
   @Length({ min: 5, max: 100 })
-  @Column(DataType.STRING)
+  @Column({
+    type:DataType.STRING,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare profession: string;
 
   @AllowNull(false)
   @Length({ max: 100 })
-  @Column(DataType.STRING)
+  @Column({
+    type: DataType.STRING,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare address: string;
 
   @AllowNull(false)
-  @Column(DataType.INTEGER)
+  @Column({
+    type: DataType.INTEGER,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare city: number;
 
   @AllowNull(false)
   @Length({ max: 100 })
-  @Column(DataType.STRING)
+  @Column({
+    type: DataType.STRING,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare neighborhood: string;
 
   @AllowNull(false)
-  @Column(DataType.INTEGER)
+  @Column({
+    type: DataType.INTEGER,
+    validate: {
+      notNull: {
+        msg: t('Common.mandatoryField'),
+      },
+    },
+  })
   declare educationLevel: number;
 
   @Column(DataType.INTEGER)
