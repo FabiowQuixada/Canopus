@@ -43,21 +43,21 @@ export default function DesktopMenu({ user, menuSections }: DesktopMenuProps) {
 					<div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
 						{user.avatar ?
 							<Image
-								src={user.avatar}
-								alt={user.name}
+								src={user.avatar.value}
+								alt={user.name.value}
 								width={32}
 								height={32}
 								className="h-8 w-8 rounded-full object-cover"
 								priority
 							/>
 							:
-							user.initials
+							user.initials.value
 						}
 					</div>
 
 					{/* User Name */}
 					<span className="text-sm font-medium text-zinc-900 dark:text-white">
-						{user.name}
+						{user.name.value}
 					</span>
 
 					{/* Chevron */}
@@ -83,10 +83,10 @@ export default function DesktopMenu({ user, menuSections }: DesktopMenuProps) {
           <div className="absolute right-0 mt-2 w-56 origin-top-right rounded-lg border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-800">
           	<div className="border-b border-zinc-200 px-4 py-3 dark:border-zinc-700">
           		<p className="text-sm font-medium text-zinc-900 dark:text-white">
-          			{user.name}
+          			{user.name.value}
           		</p>
           		<p className="text-xs text-zinc-500 dark:text-zinc-400">
-          			{user.email}
+          			{user.email.value}
           		</p>
           	</div>
 	        	<div className="py-1">

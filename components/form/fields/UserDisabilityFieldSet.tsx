@@ -24,12 +24,8 @@ const parseNumberValue = (value?: string): number | undefined => {
 export default function UserDisabilityFieldSet({ errors, values }: UserDisabilityFieldSetProps) {
 	const t = useTranslations();
 	const user = useUser();
-	const isInitiallyDisabled = values?.isPersonWithDisability
-		? values.isPersonWithDisability === BOOLEAN.true.value.toString()
-		: user.isPersonWithDisability;
-	const initialDisabilityType = values?.disabilityType
-		? parseNumberValue(values.disabilityType)
-		: user.disabilityType;
+	const isInitiallyDisabled = user.isPersonWithDisability?.value === true;
+	const initialDisabilityType = user.disabilityType?.value;
 	const [isDisabledUser, setDisabledUser] = useState(isInitiallyDisabled);
 	const [disabilityType, setDisabilityType] = useState(initialDisabilityType);
 

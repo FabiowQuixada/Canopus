@@ -29,7 +29,7 @@ export const getMenuForUser = (user: UserDTO, t: TranslateFn = identity): MenuIt
 	]
 	];
 
-	if (user.isCoordinator) {
+	if (user.isCoordinator.value) {
 		menuList.push([{
 			href  : '/users',
 			label : t('Header.Menu.members')

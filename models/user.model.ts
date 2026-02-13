@@ -1,8 +1,8 @@
 import { Table, Column, Model, DataType, BeforeCreate, BeforeUpdate, Default, Unique, AllowNull, Length, Is } from 'sequelize-typescript';
 import * as bcrypt from 'bcrypt';
 import { REGEX, USER } from '../lib/constants';
-import { isDate } from 'validator';
 import { getTranslations } from 'next-intl/server';
+import type { UserDTO } from '@/types/user';
 
 // TODO Study this file
 
@@ -13,6 +13,20 @@ interface StatusInfo {
   description: string;
   icon: string;
   iconDescription: string;
+}
+
+const getAttributeData = (instance: User, attr: string) => {
+  const type = User
+    .getAttributes()[attr]
+    .type
+    .toString()
+    .toLocaleLowerCase();
+
+  return {
+    type: type,
+    value: type == 'datetime' ? instance[attr]?.toISOString().slice(0, 10) : instance[attr],
+    required: User.getAttributes()[attr]?.allowNull == false,
+  }
 }
 
 @Table({
@@ -261,40 +275,54 @@ export class User extends Model {
   	return this.nickname || this.name.split(' ')[0];
   }
 
-  toDto() {
+  toDto(): UserDTO {
     return {
-      id: this.id,
-      name: this.name,
-      nickname: this.nickname,
-      nationality: this.nationality,
-      email: this.email,
-      cpf: this.cpf,
-      cellphone: this.cellphone,
-      homephone: this.homephone,
-      birthday: isDate(this.birthday) ? this.birthday.toISOString().slice(0, 10) : '',
-      maritalStatus: this.maritalStatus,
-      educationLevel: this.educationLevel,
-      race: this.race,
-      gender: this.gender,
-      isPersonWithDisability: this.isPersonWithDisability,
-      disabilityType: this.disabilityType,
-      contactName: this.contactName,
-      contactPhone: this.contactPhone,
-      dietaryRestrictions: this.dietaryRestrictions,
-      medicalConditions: this.medicalConditions,
-      address: this.address,
-      neighborhood: this.neighborhood,
-      city: this.city,
-      admissionDate: this.admissionDate && isDate(this.admissionDate) ? this.admissionDate.toISOString().slice(0, 10) : '',
-      acceptsEmailNotification: this.acceptsEmailNotification,
-      acceptsWhatsappNotification: this.acceptsWhatsappNotification,
-      isEnabled: this.isEnabled,
-      profession: this.profession,
-      isCoordinator: this.isCoordinator(),
-      isAdmin: this.isAdmin(),
-      isSuperAdmin: this.isSuperAdmin(),
-      role: this.role,
-      initials: this.getInitials(),
+      id: getAttributeData(this, 'id'),
+      name: getAttributeData(this, 'name'),
+      nickname: getAttributeData(this, 'nickname'),
+      nationality: getAttributeData(this, 'nationality'),
+      email: getAttributeData(this, 'email'),
+      cpf: getAttributeData(this, 'cpf'),
+      cellphone: getAttributeData(this, 'cellphone'),
+      homephone: getAttributeData(this, 'homephone'),
+      birthday: getAttributeData(this, 'birthday'),
+      maritalStatus: getAttributeData(this, 'maritalStatus'),
+      educationLevel: getAttributeData(this, 'educationLevel'),
+      race: getAttributeData(this, 'race'),
+      profession: getAttributeData(this, 'profession'),
+      gender: getAttributeData(this, 'gender'),
+      isPersonWithDisability: getAttributeData(this, 'isPersonWithDisability'),
+      disabilityType: getAttributeData(this, 'disabilityType'),
+      contactName: getAttributeData(this, 'contactName'),
+      contactPhone: getAttributeData(this, 'contactPhone'),
+      dietaryRestrictions: getAttributeData(this, 'dietaryRestrictions'),
+      medicalConditions: getAttributeData(this, 'medicalConditions'),
+      address: getAttributeData(this, 'address'),
+      neighborhood: getAttributeData(this, 'neighborhood'),
+      city: getAttributeData(this, 'city'),
+      admissionDate: getAttributeData(this, 'admissionDate'),
+      acceptsEmailNotification: getAttributeData(this, 'acceptsEmailNotification'),
+      acceptsWhatsappNotification: getAttributeData(this, 'acceptsWhatsappNotification'),
+      role: getAttributeData(this, 'role'),
+      departmentId: getAttributeData(this, 'departmentId'),
+      isEnabled: getAttributeData(this, 'isEnabled'),
+      isCoordinator: {
+        type: 'boolean',
+        value: this.isCoordinator(),
+      },
+      isAdmin: {
+        type: 'boolean',
+        value: this.isAdmin(),
+      },
+      isSuperAdmin: {
+        type: 'boolean',
+        value: this.isSuperAdmin(),
+      },
+      initials: {
+        type: 'string',
+        value: this.getInitials(),
+      },
+      __model__: 'User',
     };
   }
 }

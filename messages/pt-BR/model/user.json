@@ -80,7 +80,7 @@
                 "medicalConditions": {
                     "label": "Condições Médicas"
                 },
-                "department": {
+                "departmentId": {
                     "label": "Área de Atuação"
                 },
                 "admissionDate": {
