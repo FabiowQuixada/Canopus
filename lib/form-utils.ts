@@ -10,6 +10,7 @@ export type FieldDescriptor<T> = {
 export type FieldBaseProps = {
 	id?: string;
 	attr: string;
+	value?: string;
 	disabled?: boolean;
 	required?: boolean;
 	onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
@@ -73,8 +74,8 @@ export const getFormData = (
 		}
 	}
 
-	return { 
-		fields, 
+	return {
+		fields,
 		hasErrors
 	};
 };

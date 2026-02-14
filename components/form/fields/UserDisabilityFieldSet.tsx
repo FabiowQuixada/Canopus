@@ -1,19 +1,8 @@
 import { useTranslations } from "next-intl";
-import SelectField from "./SelectField";
+import ModelSelectField from "./ModelSelectField";
 import { USER, BOOLEAN, getDropDownOptions } from '@/lib/constants';
 import { useState, ChangeEvent } from "react";
 import { useUser } from "@/components/providers/UserProvider";
-
-type UserDisabilityFieldSetProps = {
-	errors?: {
-		isPersonWithDisability?: string;
-		disabilityType?: string;
-	};
-	values?: {
-		isPersonWithDisability?: string;
-		disabilityType?: string;
-	};
-};
 
 const parseNumberValue = (value?: string): number | undefined => {
 	if (!value) return undefined;
@@ -21,7 +10,7 @@ const parseNumberValue = (value?: string): number | undefined => {
 	return Number.isNaN(parsed) ? undefined : parsed;
 };
 
-export default function UserDisabilityFieldSet({ errors, values }: UserDisabilityFieldSetProps) {
+export default function UserDisabilityFieldSet() {
 	const t = useTranslations();
 	const user = useUser();
 	const isInitiallyDisabled = user.isPersonWithDisability?.value === true;
@@ -40,21 +29,16 @@ export default function UserDisabilityFieldSet({ errors, values }: UserDisabilit
 
 	return (
 		<>
-			<SelectField
-				name="isPersonWithDisability"
-				defaultValue={isInitiallyDisabled ? BOOLEAN.true.value : BOOLEAN.false.value}
-				label={t('Model.User.Attributes.isPersonWithDisability.label')}
+			<ModelSelectField
+				attr="isPersonWithDisability"
 				options={getDropDownOptions(BOOLEAN)}
-				error={errors?.isPersonWithDisability}
 				onChange={handleDisabilitySelection}
 			/>
-			<SelectField
-				name="disabilityType"
-				label={t('Model.User.Attributes.disabilityType.label')}
+			<ModelSelectField
+				attr="disabilityType"
+				value={!isDisabledUser || disabilityType == null ? '' : String(disabilityType)}
 				options={getDropDownOptions(USER.DISABILITY_TYPE)}
-				defaultValue={disabilityType}
-				error={errors?.disabilityType}
-				onChange={(e: ChangeEvent<HTMLSelectElement>) => setDisabilityType(e.target.value === BOOLEAN.true.value.toString() ? BOOLEAN.true.value : BOOLEAN.false.value)}
+				onChange={(e: ChangeEvent<HTMLSelectElement>) => setDisabilityType(parseNumberValue(e.target.value))}
 				required={isDisabledUser}
 				disabled={!isDisabledUser}
 			/>

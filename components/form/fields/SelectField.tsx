@@ -7,7 +7,8 @@ import FieldError from '../utils/FieldError';
 import FieldWrapper from '../utils/FieldWrapper';
 
 type SelectFieldProps = {
-	defaultValue?: number;
+	defaultValue?: string;
+	value?: string;
 	label?: string;
 	error?: string;
 	id?: string;

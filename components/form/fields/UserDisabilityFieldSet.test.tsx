@@ -4,6 +4,11 @@ import userEvent from '@testing-library/user-event';
 import { IntlProvider } from 'use-intl';
 import UserDisabilityFieldSet from './UserDisabilityFieldSet';
 import { BOOLEAN, USER } from '@/lib/constants';
+import { createUser } from '@/__tests__/factories/userFactory';
+import { UserProvider } from '@/components/providers/UserProvider';
+import { FormFieldsProvider } from '../FormFieldsProvider';
+
+const user = createUser();
 
 const renderWithIntl = (ui: React.ReactElement) =>
 	render(
@@ -13,11 +18,15 @@ const renderWithIntl = (ui: React.ReactElement) =>
 				Form: { Fields: { Common: { select: '' } } },
 			}}
 		>
-			{ui}
+			<UserProvider user={user}>
+				<FormFieldsProvider model={user}>
+					{ui}
+				</FormFieldsProvider>
+			</UserProvider>
 		</IntlProvider>
 	);
 
-describe('UserDisabilityFieldSet', () => {
+describe('UserDisabilityFieldSet Component', () => {
 	it('renders both select fields', () => {
 		renderWithIntl(<UserDisabilityFieldSet />);
 		const selects = screen.getAllByRole('combobox');
@@ -63,7 +72,7 @@ describe('UserDisabilityFieldSet', () => {
 		expect(disabilityTypeSelect).not.toBeDisabled();
 	});
 
-	it('deselects disability type when when no "has disability" option is selected', async () => {
+	it('clears disability type when no "has disability" option is selected', async () => {
 		const user = userEvent.setup();
 		renderWithIntl(<UserDisabilityFieldSet />);
 
@@ -78,7 +87,7 @@ describe('UserDisabilityFieldSet', () => {
 		expect(disabilityTypeSelect.value).toBe('');
 	});
 
-	it('deselects disability type when when selecting "no"', async () => {
+	it('clears disability type when selecting "no"', async () => {
 		const user = userEvent.setup();
 		renderWithIntl(<UserDisabilityFieldSet />);
 
