@@ -68,7 +68,7 @@ function renderWithIntl(component: React.ReactElement): RenderResult {
 	);
 }
 
-describe('ProfileForm', () => {
+describe('ProfileForm Component', () => {
 	const user = createUser();
 
 	it('renders form element', () => {
