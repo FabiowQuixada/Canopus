@@ -131,12 +131,15 @@ export const getModelFieldsProps = (
 	const commonAttributes = {
 		name: props.attr,
 		id: props.id || `${model?.__model__.toLocaleLowerCase()}_${String(props.attr).toLocaleLowerCase()}`,
-		defaultValue,
 		disabled :props.disabled || false,
 		required: Boolean(descriptor?.required) || false,
 		label: t(`Model.${model?.__model__}.Attributes.${props.attr}.label`),
     error: formData?.[String(props.attr)]?.error
 	};
+
+	if (props.value === undefined) {
+		commonAttributes.defaultValue = defaultValue;
+	}
 
 	return { ...commonAttributes, ...props };
 }
