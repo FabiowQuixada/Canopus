@@ -36,6 +36,7 @@ export default function DesktopMenu({ user, menuSections }: DesktopMenuProps) {
 		<nav className="flex items-center space-x-8">
 			<div className="relative" ref={menuRef}>
 				<button
+					data-testid="user-menu-button"
 					onClick={() => setIsOpen(!isOpen)}
 					className="flex items-center space-x-3 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900"
 				>
