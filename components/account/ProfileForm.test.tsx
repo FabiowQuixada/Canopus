@@ -44,7 +44,7 @@ function renderWithIntl(component: React.ReactElement): RenderResult {
 				contactPhone: { label: 'Form.Fields.contactPhone.label' },
 				dietaryRestrictions: { label: 'Form.Fields.dietaryRestrictions.label' },
 				medicalConditions: { label: 'Form.Fields.medicalConditions.label' },
-				department: { label: 'Form.Fields.department.label' },
+				departmentId: { label: 'Form.Fields.departmentId.label' },
 				admissionDate: { label: 'Form.Fields.admissionDate.label' },
 				acceptsEmailNotification: { label: 'Form.Fields.acceptsEmailNotification.label' },
 				address: { label: 'Form.Fields.address.label' },
