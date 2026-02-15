@@ -50,11 +50,12 @@ export async function signin(_state: Response, formData: FormData): Promise<Resp
 		const session = await createSession(userId);
 		await setSessionCookie(session.id);
 
-		redirect('/account');
 	} catch (error) {
 		console.error('Sign in error:', error);
 		return { ok: false, error: t('Messages.unknownError') };
 	}
+
+	redirect('/account');
 }
 
 export async function signout(): Promise<Response> {
